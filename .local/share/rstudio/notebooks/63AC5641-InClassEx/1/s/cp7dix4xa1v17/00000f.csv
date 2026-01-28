@@ -1,0 +1,2 @@
+"0","penguins <- penguins %>%"
+"0","  mutate(log_bill_length_mm = log(bill_length_mm))"

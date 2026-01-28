@@ -1,0 +1,265 @@
+pi_vals <- c(0.50, 0.60, 0.70, 0.80, 0.90)
+prior <- c(0.05, 0.15, 0.30, 0.35, 0.15)
+barplot(prior, names.arg = pi_vals,
+main = "Prior Distribution",
+ylab = "Probability", xlab = "Free Throw Probability")
+likelihood <- dbinom(13, size = 20, prob = pi_vals)
+barplot(likelihood, names.arg = pi_vals,
+main = "Likelihood of y = 13 Given Each Pi",
+ylab = "Likelihood", xlab = "Free Throw Probability")
+likelihood
+posterior_unnorm <- prior * likelihood
+posterior <- posterior_unnorm / sum(pi_vals)
+barplot(posterior, names.arg = pi_vals,
+main = "Posterior Distribution",
+ylab = "Probability", xlab = "Free Throw Probability")
+posterior
+posterior_unnorm <- prior * likelihood
+posterior_unnorm
+posterior <- posterior_unnorm / sum(pi_vals)
+barplot(posterior, names.arg = pi_vals,
+main = "Posterior Distribution",
+ylab = "Probability", xlab = "Free Throw Probability")
+posterior
+posterior_unnorm <- prior * likelihood
+posterior_unnorm
+posterior <- posterior_unnorm / sum(pi_vals)
+barplot(posterior, names.arg = pi_vals,
+main = "Posterior Distribution",
+ylab = "Probability", xlab = "Free Throw Probability")
+posterior
+sum(pi_vals * posterior)
+expected_posterior <- sum(pi_vals * posterior)
+# Your code here
+prop.test(posterior, expected_posterior)
+# Your code here
+prop.test(posterior[1], expected_posterior)
+# Your code here
+prop.test(expected_posterior)
+# Your code here
+prop.test(expected_posterior, posterior[1])
+# Your code here
+prop.test(expected_posterior, posterior[1])
+# Your code here
+prop.test(expected_posterior, posterior)
+# Your code here
+prop.test(expected_posterior, posterior[1])
+# Your code here
+prop.test( posterior[1], expected_posterior)
+## Uncomment and run if not already installed
+# install.packages("ggplot2")
+# install.packages("dplyr")
+library(ggplot2)
+library(dplyr)
+## Uncomment and run if not already installed
+install.packages("ggplot2")
+install.packages("dplyr")
+library(ggplot2)
+library(dplyr)
+# Your code here
+prop.test( 13, 20)
+## Uncomment and run if not already installed
+install.packages("ggplot2")
+install.packages("dplyr")
+library(ggplot2)
+library(dplyr)
+## Uncomment and run if not already installed
+install.packages("ggplot2")
+install.packages("dplyr")
+library(ggplot2)
+library(dplyr)
+## Uncomment and run if not already installed
+install.packages("ggplot2")
+install.packages("dplyr")
+library(ggplot2)
+library(dplyr)
+pi_vals <- c(0.50, 0.60, 0.70, 0.80, 0.90)
+prior <- c(0.05, 0.15, 0.30, 0.35, 0.15)
+x <- 13
+n <- 20
+likelihood <- dbinom(x, size = n, prob = pi_vals)
+posterior_unnorm <- prior * likelihood
+posterior <- posterior_unnorm / sum(posterior_unnorm)
+df <- data.frame(
+pi = pi_vals,
+Prior = prior,
+Likelihood = likelihood,
+Posterior = posterior
+)
+df
+df
+par(mfrow = c(1, 3))  # side-by-side plots
+barplot(df$Prior, names.arg = df$pi,
+main = "Prior Distribution", ylab = "Probability", xlab = "pi")
+barplot(df$Likelihood, names.arg = df$pi,
+main = "Likelihood (x = 13, n = 20)", ylab = "Likelihood", xlab = "pi")
+barplot(df$Posterior, names.arg = df$pi,
+main = "Posterior Distribution", ylab = "Probability", xlab = "pi")
+# Set up next dataframe
+df2 <- data.frame(
+pi = pi_vals,
+Prior = posterior,
+Likelihood = 0,
+Posterior = 0
+)
+# Ask user for new data
+n <- as.integer(readline("Enter the number of free throws taken (n): "))
+x <- as.integer(readline("Enter the number of successful free throws made (x): "))
+# # Default input
+# n <- 100
+# x <- 50
+# Calculate the new posterior
+likelihood <- dbinom(x, size = n, prob = pi_vals)
+posterior_unnorm <- df2$Prior * likelihood
+posterior <- posterior_unnorm / sum(posterior_unnorm)
+df2$Likelihood = likelihood
+df2$Posterior = posterior
+# Replot
+par(mfrow = c(1, 3))
+barplot(df2$Prior, names.arg = df2$pi,
+main = "Prior Distribution", ylab = "Probability", xlab = "pi")
+barplot(df2$Likelihood, names.arg = df2$pi,
+main = paste("Likelihood (x =", x, ", n =", n, ")"), ylab = "Likelihood", xlab = "pi")
+# Set up next dataframe
+df2 <- data.frame(
+pi = pi_vals,
+Prior = posterior,
+Likelihood = 0,
+Posterior = 0
+)
+# Ask user for new data
+n <- as.integer(readline("Enter the number of free throws taken (n): "))
+x <- as.integer(readline("Enter the number of successful free throws made (x): "))
+# # Default input
+# n <- 100
+# x <- 50
+# Calculate the new posterior
+likelihood <- dbinom(x, size = n, prob = pi_vals)
+posterior_unnorm <- df2$Prior * likelihood
+posterior <- posterior_unnorm / sum(posterior_unnorm)
+df2$Likelihood = likelihood
+df2$Posterior = posterior
+# Replot
+par(mfrow = c(1, 3))
+barplot(df2$Prior, names.arg = df2$pi,
+main = "Prior Distribution", ylab = "Probability", xlab = "pi")
+# Set up next dataframe
+df2 <- data.frame(
+pi = pi_vals,
+Prior = posterior,
+Likelihood = 0,
+Posterior = 0
+)
+# Ask user for new data
+n <- as.integer(readline("Enter the number of free throws taken (n): "))
+x <- as.integer(readline("Enter the number of successful free throws made (x): "))
+# # Default input
+# n <- 100
+# x <- 50
+# Calculate the new posterior
+likelihood <- dbinom(x, size = n, prob = pi_vals)
+posterior_unnorm <- df2$Prior * likelihood
+posterior <- posterior_unnorm / sum(posterior_unnorm)
+df2$Likelihood = likelihood
+df2$Posterior = posterior
+# Replot
+par(mfrow = c(1, 3))
+barplot(df2$Prior, names.arg = df2$pi,
+main = "Prior Distribution", ylab = "Probability", xlab = "pi")
+# Set up next dataframe
+df2 <- data.frame(
+pi = pi_vals,
+Prior = posterior,
+Likelihood = 0,
+Posterior = 0
+)
+# Ask user for new data
+n <- as.integer(readline("Enter the number of free throws taken (n): "))
+x <- as.integer(readline("Enter the number of successful free throws made (x): "))
+# # Default input
+# n <- 100
+# x <- 50
+# Calculate the new posterior
+likelihood <- dbinom(x, size = n, prob = pi_vals)
+posterior_unnorm <- df2$Prior * likelihood
+posterior <- posterior_unnorm / sum(posterior_unnorm)
+df2$Likelihood = likelihood
+df2$Posterior = posterior
+# Replot
+par(mfrow = c(1, 3))
+barplot(df2$Prior, names.arg = df2$pi,
+main = "Prior Distribution", ylab = "Probability", xlab = "pi")
+pi_vals <- c(0.50, 0.60, 0.70, 0.80, 0.90)
+prior <- c(0.05, 0.15, 0.30, 0.35, 0.15)
+barplot(prior, names.arg = pi_vals,
+main = "Prior Distribution",
+ylab = "Probability", xlab = "Free Throw Probability")
+posterior_unnorm <- prior * likelihood
+posterior_unnorm
+posterior <- posterior_unnorm / sum(pi_vals)
+barplot(posterior, names.arg = pi_vals,
+main = "Posterior Distribution",
+ylab = "Probability", xlab = "Free Throw Probability")
+posterior_unnorm <- prior * likelihood
+posterior_unnorm
+posterior <- posterior_unnorm / sum(pi_vals)
+barplot(posterior, names.arg = pi_vals,
+main = "Posterior Distribution",
+ylab = "Probability", xlab = "Free Throw Probability")
+posterior
+pi_vals <- c(0.50, 0.60, 0.70, 0.80, 0.90)
+prior <- c(0.05, 0.15, 0.30, 0.35, 0.15)
+barplot(prior, names.arg = pi_vals,
+main = "Prior Distribution",
+ylab = "Probability", xlab = "Free Throw Probability")
+likelihood <- dbinom(13, size = 20, prob = pi_vals)
+barplot(likelihood, names.arg = pi_vals,
+main = "Likelihood of y = 13 Given Each Pi",
+ylab = "Likelihood", xlab = "Free Throw Probability")
+likelihood
+posterior_unnorm <- prior * likelihood
+posterior_unnorm
+posterior <- posterior_unnorm / sum(pi_vals)
+barplot(posterior, names.arg = pi_vals,
+main = "Posterior Distribution",
+ylab = "Probability", xlab = "Free Throw Probability")
+posterior
+expected_posterior <- sum(pi_vals * posterior)
+# Your code here
+prop.test( 13, 20)
+## Uncomment and run if not already installed
+install.packages("ggplot2")
+install.packages("dplyr")
+library(ggplot2)
+library(dplyr)
+pi_vals <- c(0.50, 0.60, 0.70, 0.80, 0.90)
+prior <- c(0.05, 0.15, 0.30, 0.35, 0.15)
+x <- 13
+n <- 20
+likelihood <- dbinom(x, size = n, prob = pi_vals)
+posterior_unnorm <- prior * likelihood
+posterior <- posterior_unnorm / sum(posterior_unnorm)
+df <- data.frame(
+pi = pi_vals,
+Prior = prior,
+Likelihood = likelihood,
+Posterior = posterior
+)
+df
+df
+par(mfrow = c(1, 3))  # side-by-side plots
+barplot(df$Prior, names.arg = df$pi,
+main = "Prior Distribution", ylab = "Probability", xlab = "pi")
+barplot(df$Likelihood, names.arg = df$pi,
+main = "Likelihood (x = 13, n = 20)", ylab = "Likelihood", xlab = "pi")
+barplot(df$Posterior, names.arg = df$pi,
+main = "Posterior Distribution", ylab = "Probability", xlab = "pi")
+# Set up next dataframe
+df2 <- data.frame(
+pi = pi_vals,
+Prior = posterior,
+Likelihood = 0,
+Posterior = 0
+)
+# Ask user for new data
+n <- as.integer(readline("Enter the number of free throws taken (n): "))

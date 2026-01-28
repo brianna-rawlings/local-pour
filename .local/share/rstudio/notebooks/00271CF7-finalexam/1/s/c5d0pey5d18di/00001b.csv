@@ -1,0 +1,2 @@
+"0","par(mfrow = c(1, 3))"
+"0","boxplot(flight_count ~ day_of_week, data = daily_weekday_flights, main = 'Daily Flights by Day of Week')"

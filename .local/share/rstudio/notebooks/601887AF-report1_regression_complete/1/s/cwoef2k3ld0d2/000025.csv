@@ -1,0 +1,4 @@
+"0",""
+"0","# Histogram"
+"0","hist(resid_log, main = ""Histogram of Residuals (Log)"", xlab=""Residuals"")"
+"0",""

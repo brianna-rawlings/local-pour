@@ -1,0 +1,5 @@
+"0","#2"
+"0",""
+"0","# Residual vs. Fitted Values Plot, Transformed Model"
+"0","resid_log <- resid(log_model)"
+"0","plot(fitted(log_model), resid_log, xlab=""Fitted Values"", ylab=""Residuals"", main=""Residuals vs Fitted (Log)"")"

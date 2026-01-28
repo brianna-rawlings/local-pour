@@ -1,0 +1,2 @@
+"0","bridge03diff=diff(bridge03, lag = 1)"
+"0","plot(bridge03diff)"

@@ -1,0 +1,8 @@
+"0",""
+"0","# Pearson correlation coefficient"
+"0","correlation_coeff <- cor(Diamonds$Carat, Diamonds$TotalPrice, method = ""pearson"")"
+"0","correlation_coeff"
+"1","[1]"
+"1"," 0.9291358"
+"1","
+"

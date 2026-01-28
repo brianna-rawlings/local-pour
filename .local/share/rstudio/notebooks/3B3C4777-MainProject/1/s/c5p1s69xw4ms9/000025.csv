@@ -1,0 +1,8 @@
+"0",""
+"0",""
+"0","ggplot(mostProd_by_app, aes(x=reorder(app_name, totalmins), y=totalmins, fill=category)) +"
+"0","  geom_col() +"
+"0","  scale_fill_manual(values = category_colors) +"
+"0","  labs(title=""Total Screen Time Per App"", subtitle=""Most Productive User"", x=""App Name"", y=""Total Screen Time (minutes)"") +"
+"0","  coord_flip() +"
+"0","  theme_bw() "

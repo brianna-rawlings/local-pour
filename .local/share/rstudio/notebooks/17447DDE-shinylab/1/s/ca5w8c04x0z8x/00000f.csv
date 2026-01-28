@@ -1,0 +1,9 @@
+"0","renderValueBox({"
+"0","  filtered_data <- superstore %>%"
+"0","    filter(Region == input$region, Year >= input$year[1], Year <= input$year[2])"
+"0","  "
+"0","  total_orders <- n_distinct(filtered_data$`Order.ID`)"
+"0","  valueBox(scales::comma(total_orders), ""Total Orders"", icon = ""fa-shopping-cart"", color = ""orange"")"
+"0","})"
+"1","<shiny.render.function> 
+"

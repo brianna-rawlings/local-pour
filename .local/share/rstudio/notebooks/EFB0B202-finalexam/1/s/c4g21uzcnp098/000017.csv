@@ -1,0 +1,3 @@
+"0","ewr_flights_ts_diff_7 <- diff(ewr_flights_ts, lag = 7)"
+"0","par(mfrow=c(2,1))"
+"0","plot(ewr_flights_ts_diff_7)"

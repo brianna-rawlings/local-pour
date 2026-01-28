@@ -1,0 +1,1 @@
+"0","boxplot(flight_count ~ origin, data=daily_weekday_flights, main = 'Daily Flights by Airport Origin')"

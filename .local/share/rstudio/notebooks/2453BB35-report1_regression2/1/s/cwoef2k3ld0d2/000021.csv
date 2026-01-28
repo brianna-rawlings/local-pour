@@ -1,0 +1,4 @@
+"0",""
+"0",""
+"0","# Q-Q Plot"
+"0","qqnorm(resid_log, main = ""Normal Q-Q Plot (Log)"", pch=16)"

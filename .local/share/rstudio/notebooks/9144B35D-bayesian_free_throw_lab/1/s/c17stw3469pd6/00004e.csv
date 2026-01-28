@@ -1,0 +1,3 @@
+"0",""
+"0","barplot(df2$Posterior, names.arg = df2$pi,"
+"0","        main = ""Posterior Distribution"", ylab = ""Probability"", xlab = ""pi"")"

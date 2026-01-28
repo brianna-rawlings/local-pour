@@ -1,0 +1,6 @@
+"0","library(Stat2Data)"
+"0",""
+"0","# Load Data"
+"0","data(""Diamonds"")"
+"0",""
+"0","head(Diamonds)"

@@ -1,0 +1,1 @@
+/Users/briannarawlings/Downloads/v/thirdparty/cJSON/cJSON.o @ 'cc' -std=c99 -D_DEFAULT_SOURCE   -fwrapv  -fPIC -I "/Users/briannarawlings/Downloads/v/thirdparty/cJSON" -o '/Users/briannarawlings/.vmodules/cache/26/269f77046aff290bda2aae308591bfe0.module.json.o' -c '/Users/briannarawlings/Downloads/v/thirdparty/cJSON/cJSON.c'

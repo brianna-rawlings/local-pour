@@ -1,0 +1,6 @@
+"0","# Find diamond with largest residual "
+"0","resids <- residuals(lin_model)"
+"0","largest_res <- which.max(abs(resids))"
+"0",""
+"0","# Its carat and total price"
+"0","Diamonds[largest_res, c(""Carat"", ""TotalPrice"")]"

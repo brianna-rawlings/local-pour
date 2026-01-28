@@ -1,0 +1,2 @@
+"0","captain_df <- Ricci[Ricci$Position == 'Captain', ]"
+"0","lieut_df <- Ricci[Ricci$Position == 'Lieutenant', ]"

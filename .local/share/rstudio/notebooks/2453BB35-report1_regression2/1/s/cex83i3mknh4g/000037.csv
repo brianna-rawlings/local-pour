@@ -1,0 +1,8 @@
+"0",""
+"0","#1"
+"0","log_carat <- log(Diamonds$Carat)"
+"0","log_totalprice <- log(Diamonds$TotalPrice)"
+"0",""
+"0","#scatter"
+"0","plot(log(Diamonds$Carat), log(Diamonds$TotalPrice), "
+"0","     main = ""Log-Log Scatterplot"", xlab = ""log(Carat)"", ylab = ""log(TotalPrice)"")"

@@ -1,0 +1,2 @@
+"0"," set.seed(123)"
+"0","perm_diffs <- do(10000) * diffmean(WeightLoss ~ shuffle(Group), data=WeightLossIncentive4)"

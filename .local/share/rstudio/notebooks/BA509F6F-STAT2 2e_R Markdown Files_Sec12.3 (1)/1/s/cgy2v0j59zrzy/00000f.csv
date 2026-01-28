@@ -1,0 +1,2 @@
+"0","CPIts=ts(Inflation$CPI,start=c(2009,1),frequency=12)"
+"0","plot(CPIts,ylab=""CPI"",lwd=2,col=""blue"")"

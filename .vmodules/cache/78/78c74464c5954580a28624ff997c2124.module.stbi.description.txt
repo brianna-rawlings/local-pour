@@ -1,0 +1,1 @@
+/Users/briannarawlings/Downloads/v/thirdparty/stb_image/stbi.o @ 'cc' -std=c99 -D_DEFAULT_SOURCE   -fwrapv  -fPIC -I "/Users/briannarawlings/Downloads/v/thirdparty/stb_image" -o '/Users/briannarawlings/.vmodules/cache/78/78c74464c5954580a28624ff997c2124.module.stbi.o' -c '/Users/briannarawlings/Downloads/v/thirdparty/stb_image/stbi.c'

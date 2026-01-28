@@ -1,0 +1,2 @@
+"0","hist(residuals(lin_model), main=""Histogram of Residuals"", xlab=""Residuals"")"
+"0",""

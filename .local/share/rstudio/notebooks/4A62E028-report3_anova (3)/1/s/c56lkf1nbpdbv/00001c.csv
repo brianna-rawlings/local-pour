@@ -1,0 +1,2 @@
+"0","# Interaction plot"
+"0","with(Ricci, interaction.plot(Position, Race, Combine))"

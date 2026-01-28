@@ -1,0 +1,6 @@
+"0",""
+"0","# Fit the model"
+"0","anova_model <- aov(Combine ~ Position + Race, data = Ricci)"
+"0",""
+"0","# Diagnostic plots"
+"0","par(mfrow = c(2, 2))"

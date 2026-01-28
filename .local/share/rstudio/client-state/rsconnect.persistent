@@ -1,0 +1,14 @@
+{
+    "rsconnectDirectories": {
+        "dir_map": {
+            "~/Library/Mobile Documents/com~apple~CloudDocs/data vis/dashlab": {
+                "name": "shinylab",
+                "title": null,
+                "appId": "14657626",
+                "account": "brawlings",
+                "server": "shinyapps.io",
+                "url": ""
+            }
+        }
+    }
+}

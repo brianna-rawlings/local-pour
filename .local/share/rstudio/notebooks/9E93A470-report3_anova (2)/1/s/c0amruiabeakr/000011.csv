@@ -1,0 +1,5 @@
+"0",""
+"0","# Boxplots for Captain exam"
+"0","boxplot(Combine ~ Race, data = captain_df, main = ""Captain Scores by Race"","
+"0","        xlab = ""Race"", ylab = ""Combined Score"", col = c(""skyblue"", ""lightgreen"", ""pink""))"
+"0",""

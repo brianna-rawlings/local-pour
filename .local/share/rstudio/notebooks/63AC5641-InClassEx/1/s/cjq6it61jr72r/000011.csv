@@ -1,0 +1,5 @@
+"0","# number of penguins on each island"
+"0","penguins_island_species <- penguins %>%"
+"0","  group_by(island, species) %>%"
+"0","  summarize(count = n(), .groups = ""drop"")"
+"0","penguins_island_species"

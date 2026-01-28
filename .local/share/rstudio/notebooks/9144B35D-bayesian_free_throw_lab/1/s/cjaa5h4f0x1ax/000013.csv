@@ -1,0 +1,5 @@
+"0","pi_vals <- c(0.50, 0.60, 0.70, 0.80, 0.90)"
+"0","prior <- c(0.05, 0.15, 0.30, 0.35, 0.15)"
+"0","barplot(prior, names.arg = pi_vals,"
+"0","        main = ""Prior Distribution"","
+"0","        ylab = ""Probability"", xlab = ""Free Throw Probability"")"

@@ -1,0 +1,3 @@
+"0","?Ricci"
+"0","anova_model <- aov(Combine ~ Race, data = Ricci)"
+"0","qqnorm(residuals(anova_model))"

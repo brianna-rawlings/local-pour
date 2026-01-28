@@ -1,0 +1,1 @@
+"0","qqnorm(aov(Combine ~ Race, data = Ricci)$residuals)"

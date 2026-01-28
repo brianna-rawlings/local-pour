@@ -1,0 +1,3 @@
+"0","data(SeaIce)"
+"0","Extentts=ts(SeaIce$Extent,start=1979)"
+"0","plot(Extentts)"

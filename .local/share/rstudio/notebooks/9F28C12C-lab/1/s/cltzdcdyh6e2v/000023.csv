@@ -1,0 +1,8 @@
+"0","# Prior and posteriors"
+"0","prior <- dbeta(pi_vals, 4, 3)"
+"0","post_day1 <- dbeta(pi_vals, 4, 4)"
+"0","post_day2 <- dbeta(pi_vals, 7, 11)"
+"0","post_day3 <- dbeta(pi_vals, 27, 91)"
+"0",""
+"0","plot(pi_vals, prior, type = ""l"", lwd = 2, col = ""black"", ylim = c(0, 10),"
+"0","     ylab = ""Density"", xlab = expression(pi), main = ""Sequential Posteriors"")"

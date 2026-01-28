@@ -1,0 +1,3 @@
+"0",""
+"0","Extentts_diff <- diff(Extentts, lag=1) # Compute the differenced time series"
+"0","plot(Extentts_diff)"

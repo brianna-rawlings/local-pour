@@ -1,0 +1,8 @@
+"0","daily_flights <- flights %>%"
+"0","  # Create a new date column from year, month, and day"
+"0","  mutate(date = make_date(year, month, day),"
+"0","         # Add a day of the week column"
+"0","         day_of_week = factor(wday(date, label=TRUE), ordered = FALSE)) %>%"
+"0","  group_by(origin, date, day_of_week) %>%"
+"0","  summarise(flight_count = n(), .groups = 'drop') %>%"
+"0","  mutate(origin=as.factor(origin))"

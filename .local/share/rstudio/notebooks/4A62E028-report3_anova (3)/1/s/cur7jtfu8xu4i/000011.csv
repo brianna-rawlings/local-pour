@@ -1,0 +1,3 @@
+"0","max_score <- max(Ricci$Combine)"
+"0","highest_scorer <- Ricci[Ricci$Combine == max_score, ]"
+"0","highest_scorer"

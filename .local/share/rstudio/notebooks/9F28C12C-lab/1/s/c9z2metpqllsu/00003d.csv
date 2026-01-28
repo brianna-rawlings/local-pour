@@ -1,0 +1,2 @@
+"0","legend(""topright"", legend = c(""Prior"", ""Likelihood"", ""Posterior""),"
+"0","       col = c(""blue"", ""green"", ""red""), lty = c(1, 2, 1), lwd = 2)"

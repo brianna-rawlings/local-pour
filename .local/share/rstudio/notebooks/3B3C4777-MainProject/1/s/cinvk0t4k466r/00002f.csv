@@ -1,0 +1,7 @@
+"0","###number of app launches vs time spent on the app"
+"0","#look into some histograms or density plots, because there's a lot of points here and idk if it's meaningful information"
+"0","#graph1.R (other file) has some more code for dot plots of the individual categories and some of those are interesting"
+"0",""
+"0","ggplot(screenTime2, aes(x=launches, y=screen_time_min, color=category)) +"
+"0","  geom_point()+"
+"0","  theme_bw()"

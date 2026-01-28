@@ -1,0 +1,8 @@
+"0","obs_diff <- diffmean(WeightLoss ~ Group, data=WeightLossIncentive4)"
+"0","obs_diff"
+"1","diffmean "
+"1","
+"
+"1","11.75542 "
+"1","
+"

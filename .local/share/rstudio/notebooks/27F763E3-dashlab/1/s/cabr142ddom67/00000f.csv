@@ -1,0 +1,6 @@
+"0","## KPI calculations"
+"0","total_sales <- sum(superstore$Sales, na.rm = TRUE)"
+"0","total_profit <- sum(superstore$Profit, na.rm = TRUE)"
+"0","total_quantity <- sum(superstore$Quantity, na.rm = TRUE)"
+"0","total_orders <- n_distinct(superstore$`Order.ID`)"
+"0",""

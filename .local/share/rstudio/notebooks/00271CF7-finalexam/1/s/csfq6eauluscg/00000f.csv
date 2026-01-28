@@ -1,0 +1,4 @@
+"0","model1 <- aov(flight_count ~ day_of_week + origin + day_of_week:origin, data = daily_weekday_flights)"
+"0","model2 <- aov(flight_count ~ day_of_week + origin, data = daily_weekday_flights)"
+"0","model3 <- aov(flight_count ~ day_of_week, data = daily_weekday_flights)"
+"0","model4 <- aov(flight_count ~ origin, data = daily_weekday_flights)"

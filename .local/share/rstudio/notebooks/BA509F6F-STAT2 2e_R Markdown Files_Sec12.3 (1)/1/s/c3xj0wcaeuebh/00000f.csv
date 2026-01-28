@@ -1,0 +1,2 @@
+"0","bridge03=ts(PeaceBridge2003$Traffic,start=c(2003,1),frequency = 12)"
+"0","plot(bridge03)"

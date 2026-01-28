@@ -1,0 +1,3 @@
+"0",""
+"0","# Plot Incentive residuals"
+"0","qqnorm(split_residuals$Incentive, main = 'QQ plot of Incentive Residuals')"

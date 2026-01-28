@@ -1,0 +1,2 @@
+"0","# Compute group summaries"
+"0","favstats(WeightLoss ~ Group, data=WeightLossIncentive4)"

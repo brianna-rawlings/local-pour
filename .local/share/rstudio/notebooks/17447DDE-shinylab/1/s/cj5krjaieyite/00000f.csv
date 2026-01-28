@@ -1,0 +1,11 @@
+"0","renderPlotly({"
+"0","  filtered_data <- superstore %>%"
+"0","    filter(Region == input$region, Year >= input$year[1], Year <= input$year[2]) %>%"
+"0","    group_by(Year, Segment) %>%"
+"0","    summarise(Sales = sum(Sales, na.rm = TRUE), .groups = ""drop"")"
+"0","  "
+"0","  plot_ly(filtered_data, x = ~Year, y = ~Sales, color = ~Segment, type = 'scatter', mode = 'lines+markers') %>%"
+"0","    layout(title = ""Yearly Sales by Segment"", yaxis = list(title = ""Sales""))"
+"0","})"
+"1","<shiny.render.function> 
+"

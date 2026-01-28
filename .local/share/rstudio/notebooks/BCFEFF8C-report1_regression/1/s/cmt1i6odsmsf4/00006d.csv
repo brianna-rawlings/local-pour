@@ -1,0 +1,4 @@
+"0",""
+"0","# Linear regression model & line"
+"0","lin_model <- lm(TotalPrice ~ Carat, data = Diamonds)"
+"0","abline(lin_model, col = ""red"", lwd = 2)"

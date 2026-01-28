@@ -1,0 +1,8 @@
+"0","# Filter by position"
+"0","lieutenant_scores <- Ricci[Ricci$Position == ""Lieutenant"", ]"
+"0","captain_scores <- Ricci[Ricci$Position == ""Captain"", ]"
+"0","# Sort by Alternative_combine"
+"0","top_lieutenants <- head(lieutenant_scores[order(-lieutenant_scores$Alternative_combine), ], 10)"
+"0","top_captains <- head(captain_scores[order(-captain_scores$Alternative_combine), ], 9)"
+"0","# Top 10 for Lieutenant"
+"0","top_lieutenants"

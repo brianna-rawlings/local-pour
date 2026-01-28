@@ -1,0 +1,2 @@
+"0","par(mfrow = c(1,2))"
+"0","plot(model3, which=c(1,2))"

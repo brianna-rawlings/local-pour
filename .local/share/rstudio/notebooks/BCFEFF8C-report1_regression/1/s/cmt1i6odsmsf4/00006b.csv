@@ -1,0 +1,2 @@
+"0","# Scatter plot"
+"0","plot(Diamonds$Carat, Diamonds$TotalPrice, main = ""Scatterplot of Diamond Price vs. Carat"", xlab = ""Carat"", ylab = ""Total Price"" )"

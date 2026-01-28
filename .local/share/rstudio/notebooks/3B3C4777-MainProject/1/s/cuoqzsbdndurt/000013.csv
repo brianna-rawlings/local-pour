@@ -1,0 +1,16 @@
+"0","screenTime <- read_csv(""screenTimeData.csv"")"
+"2","[1mRows: [22m[34m3000[39m [1mColumns: [22m[34m24[39m"
+"2","[36m──[39m [1mColumn specification[22m [36m───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m
+[1mDelimiter:[22m "",""
+[31mchr[39m   (2): app_name, category
+[32mdbl[39m  (20): user_id, screen_time_min, launches, interactions, youtube_views, youtube_likes, youtube_comments, extra_col_11, extra_col_12, extra_col_13, extra_co...
+[33mlgl[39m   (1): is_productive
+[34mdttm[39m  (1): date"
+"2","
+[36mℹ[39m Use `spec()` to retrieve the full column specification for this data.
+[36mℹ[39m Specify the column types or set `show_col_types = FALSE` to quiet this message."
+"0","screenTime2 <- screenTime %>% select(-extra_col_11, -extra_col_12, -extra_col_13, -extra_col_14, -extra_col_15, -extra_col_16,"
+"0","                                     -extra_col_17, -extra_col_18, -extra_col_19, -extra_col_20, -extra_col_21, -extra_col_22,"
+"0","                                     -extra_col_23)"
+"0","screenTime2 <- screenTime2 %>% mutate(prod_numeric = ifelse(is_productive == FALSE, 0, 1))"
+"0","s <- head(screenTime2)"

@@ -1,0 +1,6 @@
+"0","# Split the data into the control and incentive residuals for plotting QQ plots"
+"0","split_residuals <- split(WeightLossIncentive7_res$Month7Loss, "
+"0","                         WeightLossIncentive7_res$Group)"
+"0",""
+"0","# Plot Control residuals"
+"0","qqnorm(split_residuals$Control, main = 'QQ plot of Control Residuals')"

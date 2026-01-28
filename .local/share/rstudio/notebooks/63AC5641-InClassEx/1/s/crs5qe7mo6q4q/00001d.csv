@@ -1,0 +1,5 @@
+"0","# total number of penguins recorded for each species"
+"0","penguins_total <- penguins %>%"
+"0","  group_by(species) %>%"
+"0","  summarize(total_penguins = n())"
+"0","penguins_total"

@@ -1,0 +1,3 @@
+"0","origin_summary <- daily_weekday_flights %>% group_by(origin) %>%"
+"0","  summarise(mean_flights_count = mean(flight_count), sd_flight_counts = sd(flight_count))"
+"0","origin_summary"

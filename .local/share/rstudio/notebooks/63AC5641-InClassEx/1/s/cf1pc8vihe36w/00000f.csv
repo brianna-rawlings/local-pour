@@ -1,0 +1,1 @@
+"0","penguins <- penguins %>% mutate(size_category = case_when(body_mass_g < 3500 ~ ""Small"", body_mass_g >= 3500 & body_mass_g <= 4500 ~ ""Medium"", body_mass_g > 4500 ~ ""Large"", TRUE ~ NA_character_))"

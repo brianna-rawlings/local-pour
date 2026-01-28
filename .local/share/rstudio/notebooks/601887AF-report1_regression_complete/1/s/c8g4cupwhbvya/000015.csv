@@ -1,0 +1,4 @@
+"0","#3"
+"0",""
+"0","largest_res_log <- which.max(resid_log)"
+"0","Diamonds[largest_res_log, c(""Carat"", ""TotalPrice"")]"

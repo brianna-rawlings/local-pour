@@ -1,0 +1,3 @@
+"0","# Visualizing shuffled group labels"
+"0","WeightLossIncentive4$ShuffledGroup <- shuffle(WeightLossIncentive4$Group)"
+"0","dotplot(WeightLoss ~ ShuffledGroup, data=WeightLossIncentive4, main=""What if Group Labels Were Random?"")"

@@ -1,0 +1,3 @@
+"0",""
+"0","barplot(df$Likelihood, names.arg = df$pi,"
+"0","        main = ""Likelihood (x = 13, n = 20)"", ylab = ""Likelihood"", xlab = ""pi"")"

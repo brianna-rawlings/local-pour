@@ -1,0 +1,3 @@
+"0","ewr_flights_ts <- ts(ewr_flights$flight_count, frequency = 365, start= c(2013,1))"
+"0","par(mfrow=c(2,1))"
+"0","plot(ewr_flights_ts)"

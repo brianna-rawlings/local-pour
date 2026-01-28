@@ -1,0 +1,3 @@
+"0","day_of_week_summary <- daily_weekday_flights %>% group_by(day_of_week) %>%"
+"0","  summarise(mean_flights_count = mean(flight_count), sd_flight_counts = sd(flight_count))"
+"0","day_of_week_summary"

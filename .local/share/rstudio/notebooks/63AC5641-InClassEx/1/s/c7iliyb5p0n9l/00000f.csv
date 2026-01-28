@@ -1,0 +1,4 @@
+"0","species_body_mass <- penguins %>%"
+"0","  group_by(species) %>%"
+"0","  summarize(avg_body_mass = mean(body_mass_g, na.rm = TRUE)) %>%"
+"0","  arrange(desc(avg_body_mass))"

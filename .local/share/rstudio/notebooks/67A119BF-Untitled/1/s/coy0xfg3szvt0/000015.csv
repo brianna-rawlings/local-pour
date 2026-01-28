@@ -1,0 +1,7 @@
+"0","gapminder_africa <- gapminder %>%"
+"0","filter(year == 2007,"
+"0","continent == ""Africa"")"
+"0","ggplot(gapminder_africa,"
+"0","aes(x = gdpPercap, y = lifeExp)) +"
+"0","geom_point() +"
+"0","geom_text(aes(label = country))"

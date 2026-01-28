@@ -1,0 +1,7 @@
+"0","# Employee 3"
+"0","prior_3 <- dbeta(pi_vals, 4, 3)"
+"0","likelihood_3 <- dbinom(20, 100, pi_vals)"
+"0","posterior_3 <- dbeta(pi_vals, 24, 83)"
+"0",""
+"0","plot(pi_vals, prior_3, type = ""l"", lwd = 2, col = ""blue"", ylim = c(0, 8),"
+"0","     ylab = ""Density"", xlab = expression(pi), main = ""Employee 3: n = 100, y = 20"")"

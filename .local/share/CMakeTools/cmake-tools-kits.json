@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Clang 15.0.0 arm64-apple-darwin23.4.0",
+    "compilers": {
+      "C": "/usr/bin/clang",
+      "CXX": "/usr/bin/clang++"
+    },
+    "isTrusted": true
+  }
+]

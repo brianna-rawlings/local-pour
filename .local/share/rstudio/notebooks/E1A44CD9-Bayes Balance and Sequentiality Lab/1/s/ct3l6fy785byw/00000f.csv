@@ -1,0 +1,8 @@
+"0","# Prior PDF"
+"0","pi_vals <- seq(0, 1, length.out = 1000)"
+"0","prior_pdf <- ifelse(pi_vals >= 0.5 & pi_vals < 1, 2, 0)"
+"0",""
+"0","plot(pi_vals, prior_pdf, type = ""l"", lwd = 2, col = ""blue"","
+"0","     ylab = ""Density"", xlab = expression(pi),"
+"0","     main = ""Prior: Uniform(0.5, 1)"")"
+"0",""

@@ -1,0 +1,15 @@
+"0","library(readr)"
+"0","library(ggplot2)"
+"0",""
+"0",""
+"0",""
+"0","superstore <- read_csv(""~/Downloads/superstore.csv"")"
+"2","[1mRows: [22m[34m9994[39m [1mColumns: [22m[34m21[39m"
+"2","[36m──[39m [1mColumn specification[22m [36m─────────────────────────────────────────────────────────────────────────────────────────────────────[39m
+[1mDelimiter:[22m "",""
+[31mchr[39m (15): Order ID, Order Date, Ship Date, Ship Mode, Customer ID, Customer Name, Segment, Country/Region, City, State, R...
+[32mdbl[39m  (6): Row ID, Postal Code, Sales, Quantity, Discount, Profit"
+"2","
+[36mℹ[39m Use `spec()` to retrieve the full column specification for this data.
+[36mℹ[39m Specify the column types or set `show_col_types = FALSE` to quiet this message."
+"0","head(superstore)"

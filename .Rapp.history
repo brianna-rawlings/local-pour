@@ -1,0 +1,21 @@
+c(5, 7, 7)
+c
+a=5.777777
+a
+a <- 5.67777
+a
+c
+cars
+cars$speed
+2*cars$speed
+cars$speed
+summary(cars)
+plot(cars)
+mtcars
+summary(mtcars)
+plot(mtcars)
+plot(mtcars$mpg, mtcars$wt)
+plot(mtcars$wt, mtcars$mpt)
+plot(mtcars$wt, mtcars$mpg)
+plot(mpg ~ wt, data=mtcars)
+plot(mpg ~ wt, mtcars)

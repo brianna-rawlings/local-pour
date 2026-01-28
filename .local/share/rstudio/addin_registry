@@ -1,0 +1,92 @@
+{
+    "Rdpack::RStudio_reprompt": {
+        "name": "Reprompt",
+        "package": "Rdpack",
+        "title": "",
+        "description": "Updates Rd file based on editor contents",
+        "interactive": false,
+        "binding": "RStudio_reprompt",
+        "ordinal": 7
+    },
+    "bookdown::mathquill": {
+        "name": "Input LaTeX Math",
+        "package": "bookdown",
+        "title": "",
+        "description": "Input math expressions via the MathQuill library.",
+        "interactive": true,
+        "binding": "mathquill",
+        "ordinal": 9
+    },
+    "bookdown::serve_book": {
+        "name": "Preview Book",
+        "package": "bookdown",
+        "title": "",
+        "description": "Run bookdown::serve_book() to live preview a book.",
+        "interactive": true,
+        "binding": "serve_book",
+        "ordinal": 8
+    },
+    "clipr::clipr_output": {
+        "name": "Output to clipboard",
+        "package": "clipr",
+        "title": "",
+        "description": "Copies the console output of a selected expression to the system clipboard",
+        "interactive": false,
+        "binding": "clipr_output",
+        "ordinal": 6
+    },
+    "clipr::clipr_result": {
+        "name": "Value to clipboard",
+        "package": "clipr",
+        "title": "",
+        "description": "Copies the results of a selected expression to the system clipboard",
+        "interactive": false,
+        "binding": "clipr_result",
+        "ordinal": 5
+    },
+    "colourpicker::colourPickerAddin": {
+        "name": "Colour Picker",
+        "package": "colourpicker",
+        "title": "",
+        "description": "Lets you easily select colours.",
+        "interactive": true,
+        "binding": "colourPickerAddin",
+        "ordinal": 4
+    },
+    "colourpicker::plotHelperAddin": {
+        "name": "Plot Colour Helper",
+        "package": "colourpicker",
+        "title": "",
+        "description": "Interactively pick colours to use in your plot.",
+        "interactive": true,
+        "binding": "plotHelperAddin",
+        "ordinal": 3
+    },
+    "renv::renv_addins_embed": {
+        "name": "Embed a Lockfile",
+        "package": "renv",
+        "title": "",
+        "description": "Embeds a lockfile in the document, via renv::use().",
+        "interactive": false,
+        "binding": "renv_addins_embed",
+        "ordinal": 10
+    },
+    "reprex::reprex_addin": {
+        "name": "Render reprex...",
+        "package": "reprex",
+        "title": "",
+        "description": "Run `reprex::reprex()` to prepare a reproducible example for sharing.",
+        "interactive": true,
+        "binding": "reprex_addin",
+        "ordinal": 1
+    },
+    "reprex::reprex_selection": {
+        "name": "Reprex selection",
+        "package": "reprex",
+        "title": "",
+        "description": "Prepare reprex from current selection",
+        "interactive": false,
+        "binding": "reprex_selection",
+        "ordinal": 2
+    }
+}

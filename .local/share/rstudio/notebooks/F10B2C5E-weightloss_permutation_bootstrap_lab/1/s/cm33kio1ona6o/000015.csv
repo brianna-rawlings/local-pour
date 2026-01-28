@@ -1,0 +1,3 @@
+"0","# Show a single bootstrap resample"
+"0","boot_sample <- resample(WeightLossIncentive4)"
+"0","dotplot(WeightLoss ~ Group, data=boot_sample, main=""A Single Bootstrap Sample"")"

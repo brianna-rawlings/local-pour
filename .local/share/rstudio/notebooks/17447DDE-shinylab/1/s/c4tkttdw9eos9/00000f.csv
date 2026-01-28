@@ -1,0 +1,4 @@
+"0","# Prepare the data"
+"0","superstore <- superstore %>%"
+"0","  mutate(`Order.Date` = mdy(`Order.Date`),"
+"0","         Year = year(`Order.Date`))"

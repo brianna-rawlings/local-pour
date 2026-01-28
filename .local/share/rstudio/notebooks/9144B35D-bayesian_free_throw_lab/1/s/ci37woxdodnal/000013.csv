@@ -1,0 +1,4 @@
+"0","likelihood <- dbinom(13, size = 20, prob = pi_vals)"
+"0","barplot(likelihood, names.arg = pi_vals,"
+"0","        main = ""Likelihood of y = 13 Given Each Pi"","
+"0","        ylab = ""Likelihood"", xlab = ""Free Throw Probability"")"

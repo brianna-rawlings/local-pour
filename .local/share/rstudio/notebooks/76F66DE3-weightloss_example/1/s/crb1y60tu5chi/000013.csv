@@ -1,0 +1,7 @@
+"0","WeightLossIncentive7_res <- WeightLossIncentive7 |>  "
+"0","  # pipe the weightlossincentive4 data to be grouped"
+"0","                            group_by(Group) |>       "
+"0","  # pipe the grouped data to be used to calculate residuals"
+"0","                            mutate(Resids = Month7Loss - mean(Month7Loss)) "
+"0","# make a new column called ""residuals"" that finds residuals for each group"
+"0","WeightLossIncentive7_res"

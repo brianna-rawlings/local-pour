@@ -1,0 +1,9 @@
+"0","renderValueBox({"
+"0","  filtered_data <- superstore %>%"
+"0","    filter(Region == input$region, Year >= input$year[1], Year <= input$year[2])"
+"0","  "
+"0","  total_sales <- sum(filtered_data$Sales, na.rm = TRUE)"
+"0","  valueBox(scales::dollar(total_sales), ""Total Sales"", icon = ""fa-dollar-sign"", color = ""green"")"
+"0","})"
+"1","<shiny.render.function> 
+"
