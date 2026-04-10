@@ -59,7 +59,7 @@ export default function FeedScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.logo}>Local Pour</Text>
+        <Text style={styles.logo}>Daily Drip</Text>
       </View>
       <FlatList
         data={reviews}

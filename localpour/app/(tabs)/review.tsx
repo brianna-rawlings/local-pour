@@ -126,7 +126,12 @@ export default function ReviewScreen() {
             </TouchableOpacity>
           ))}
           {searchResults.length === 0 && searchQuery.length > 0 && !loading && (
-            <Text style={styles.noResults}>No results. Make sure the shop is in our database!</Text>
+            <View style={styles.noResultsBox}>
+              <Text style={styles.noResults}>No results found.</Text>
+              <TouchableOpacity onPress={() => router.push('/add-shop')}>
+                <Text style={styles.addShopLink}>+ Add this shop to Daily Drip</Text>
+              </TouchableOpacity>
+            </View>
           )}
         </ScrollView>
       </View>
@@ -245,7 +250,9 @@ const styles = StyleSheet.create({
   },
   resultName: { fontSize: typography.fontSizes.md, fontWeight: typography.fontWeights.semibold, color: colors.primary },
   resultLocation: { fontSize: typography.fontSizes.sm, color: colors.textSecondary, marginTop: 2 },
-  noResults: { color: colors.textMuted, textAlign: 'center', marginTop: spacing.xl },
+  noResultsBox: { alignItems: 'center', marginTop: spacing.xl, gap: spacing.sm },
+  noResults: { color: colors.textMuted, textAlign: 'center' },
+  addShopLink: { color: colors.accent, fontSize: typography.fontSizes.base, fontWeight: typography.fontWeights.semibold },
   reviewForm: { padding: spacing.md, gap: spacing.md },
   sectionLabel: { fontSize: typography.fontSizes.sm, fontWeight: typography.fontWeights.semibold, color: colors.textSecondary, textTransform: 'uppercase', letterSpacing: 0.8 },
   ratingDisplay: { flexDirection: 'row', alignItems: 'baseline', gap: 4 },

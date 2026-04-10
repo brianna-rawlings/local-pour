@@ -60,7 +60,7 @@ export default function AuthScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <View style={styles.inner}>
-        <Text style={styles.logo}>Local Pour</Text>
+        <Text style={styles.logo}>Daily Drip</Text>
         <Text style={styles.tagline}>Find your next favorite local coffee shop.</Text>
 
         <View style={styles.form}>
