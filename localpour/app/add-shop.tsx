@@ -111,6 +111,7 @@ export default function AddShopScreen() {
         return;
       }
 
+      const { data: { user } } = await supabase.auth.getUser();
       const { error } = await supabase.from('coffee_shops').insert({
         name: selectedPlace.name,
         address: selectedPlace.formatted_address,
@@ -122,14 +123,16 @@ export default function AddShopScreen() {
         phone: selectedPlace.formatted_phone_number ?? null,
         website: selectedPlace.website ?? null,
         is_chain: false,
+        status: 'pending',
+        submitted_by: user?.id ?? null,
       });
 
       if (error) throw error;
 
       Alert.alert(
-        '☕ Shop added!',
-        `${selectedPlace.name} is now on Daily Drip.`,
-        [{ text: 'View on map', onPress: () => router.replace('/(tabs)/explore') }]
+        '☕ Shop submitted!',
+        `${selectedPlace.name} has been submitted for review. It'll appear on the map once approved!`,
+        [{ text: 'OK', onPress: () => router.back() }]
       );
     } catch (e: any) {
       Alert.alert('Error', e.message);

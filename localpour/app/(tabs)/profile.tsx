@@ -8,6 +8,7 @@ import {
   ActivityIndicator,
   Alert,
 } from 'react-native';
+import { router } from 'expo-router';
 import { supabase } from '../../lib/supabase';
 import { Profile, ReviewWithDetails } from '../../types/database';
 import { colors, typography, spacing, radius } from '../../constants/theme';
@@ -81,6 +82,12 @@ export default function ProfileScreen() {
           <Text style={styles.statLabel}>Following</Text>
         </View>
       </View>
+      {profile?.is_admin && (
+        <TouchableOpacity style={styles.adminBtn} onPress={() => router.push('/admin')}>
+          <Ionicons name="shield-checkmark-outline" size={16} color={colors.accent} />
+          <Text style={styles.adminBtnText}>Admin Panel</Text>
+        </TouchableOpacity>
+      )}
       <TouchableOpacity style={styles.signOutBtn} onPress={signOut}>
         <Ionicons name="log-out-outline" size={16} color={colors.textSecondary} />
         <Text style={styles.signOutText}>Sign out</Text>
@@ -141,6 +148,8 @@ const styles = StyleSheet.create({
   statNumber: { fontSize: typography.fontSizes.xl, fontWeight: typography.fontWeights.bold, color: colors.primary },
   statLabel: { fontSize: typography.fontSizes.xs, color: colors.textMuted, textTransform: 'uppercase' },
   statDivider: { width: 1, height: 32, backgroundColor: colors.border },
+  adminBtn: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginTop: spacing.sm },
+  adminBtnText: { color: colors.accent, fontSize: typography.fontSizes.sm, fontWeight: typography.fontWeights.semibold },
   signOutBtn: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginTop: spacing.sm },
   signOutText: { color: colors.textSecondary, fontSize: typography.fontSizes.sm },
   reviewsHeading: {

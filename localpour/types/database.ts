@@ -13,6 +13,7 @@ export interface Database {
           follower_count: number;
           following_count: number;
           review_count: number;
+          is_admin: boolean;
           created_at: string;
         };
         Insert: Omit<Database['public']['Tables']['profiles']['Row'], 'follower_count' | 'following_count' | 'review_count' | 'created_at'>;
@@ -35,6 +36,8 @@ export interface Database {
           avg_rating: number | null;
           review_count: number;
           is_chain: boolean;
+          status: 'approved' | 'pending' | 'rejected';
+          submitted_by: string | null;
           created_at: string;
         };
         Insert: Omit<Database['public']['Tables']['coffee_shops']['Row'], 'avg_rating' | 'review_count' | 'created_at'>;

@@ -36,6 +36,7 @@ export default function ExploreScreen() {
       .from('coffee_shops')
       .select('*')
       .eq('is_chain', false)
+      .eq('status', 'approved')
       .gte('lat', region.latitude - latDelta)
       .lte('lat', region.latitude + latDelta)
       .gte('lng', region.longitude - lngDelta)
@@ -92,6 +93,7 @@ export default function ExploreScreen() {
       .from('coffee_shops')
       .select('*')
       .eq('is_chain', false)
+      .eq('status', 'approved')
       .or(`name.ilike.%${searchQuery}%,city.ilike.%${searchQuery}%,state.ilike.%${searchQuery}%`)
       .order('avg_rating', { ascending: false })
       .limit(100);

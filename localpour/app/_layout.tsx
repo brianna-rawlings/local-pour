@@ -44,6 +44,7 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="shop/[id]" options={{ headerShown: true, title: '' }} />
         <Stack.Screen name="add-shop" options={{ headerShown: false }} />
+        <Stack.Screen name="admin" options={{ headerShown: false }} />
       </Stack>
     </>
   );

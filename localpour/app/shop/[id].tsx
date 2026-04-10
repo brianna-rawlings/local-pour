@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { View, Text, FlatList, StyleSheet, ActivityIndicator, TouchableOpacity } from 'react-native';
+import { View, Text, FlatList, StyleSheet, ActivityIndicator, TouchableOpacity, Alert } from 'react-native';
 import { useLocalSearchParams, router } from 'expo-router';
 import { supabase } from '../../lib/supabase';
 import { CoffeeShop, ReviewWithDetails } from '../../types/database';
@@ -12,23 +12,61 @@ export default function ShopDetailScreen() {
   const [shop, setShop] = useState<CoffeeShop | null>(null);
   const [reviews, setReviews] = useState<ReviewWithDetails[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     async function load() {
-      const [shopRes, reviewsRes] = await Promise.all([
+      const [shopRes, reviewsRes, userRes] = await Promise.all([
         supabase.from('coffee_shops').select('*').eq('id', id).single(),
         supabase.from('reviews').select(`
           *,
           profiles:user_id ( id, username, display_name, avatar_url ),
           coffee_shops:shop_id ( id, name, city, state )
         `).eq('shop_id', id).order('created_at', { ascending: false }),
+        supabase.auth.getUser(),
       ]);
+
       if (shopRes.data) setShop(shopRes.data);
       if (reviewsRes.data) setReviews(reviewsRes.data as ReviewWithDetails[]);
+
+      if (userRes.data.user) {
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('is_admin')
+          .eq('id', userRes.data.user.id)
+          .single();
+        if (profile?.is_admin) setIsAdmin(true);
+      }
+
       setLoading(false);
     }
     load();
   }, [id]);
+
+  const deleteShop = () => {
+    Alert.alert(
+      'Delete shop',
+      `Permanently delete "${shop?.name}" and all its reviews?`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: async () => {
+            setDeleting(true);
+            const { error } = await supabase.from('coffee_shops').delete().eq('id', id);
+            if (error) {
+              Alert.alert('Error', error.message);
+              setDeleting(false);
+            } else {
+              router.replace('/(tabs)/explore');
+            }
+          },
+        },
+      ]
+    );
+  };
 
   if (loading) {
     return <View style={styles.centered}><ActivityIndicator color={colors.accent} size="large" /></View>;
@@ -40,9 +78,21 @@ export default function ShopDetailScreen() {
 
   const ListHeader = (
     <View style={styles.shopHeader}>
-      <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-        <Ionicons name="arrow-back" size={22} color={colors.primary} />
-      </TouchableOpacity>
+      {/* Top row: back + admin delete */}
+      <View style={styles.topRow}>
+        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
+          <Ionicons name="arrow-back" size={22} color={colors.primary} />
+        </TouchableOpacity>
+        {isAdmin && (
+          <TouchableOpacity style={styles.deleteBtn} onPress={deleteShop} disabled={deleting}>
+            {deleting
+              ? <ActivityIndicator size="small" color={colors.error} />
+              : <><Ionicons name="trash-outline" size={16} color={colors.error} /><Text style={styles.deleteBtnText}>Delete Shop</Text></>
+            }
+          </TouchableOpacity>
+        )}
+      </View>
+
       <Text style={styles.shopName}>{shop.name}</Text>
       <Text style={styles.shopLocation}>{shop.city}, {shop.state}</Text>
       <Text style={styles.shopAddress}>{shop.address}</Text>
@@ -94,7 +144,19 @@ const styles = StyleSheet.create({
   errorText: { color: colors.textSecondary },
   list: { paddingBottom: spacing.xl },
   shopHeader: { padding: spacing.md, gap: spacing.sm },
-  backBtn: { marginBottom: spacing.sm },
+  topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: spacing.sm },
+  backBtn: {},
+  deleteBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    borderWidth: 1,
+    borderColor: colors.error,
+    borderRadius: radius.md,
+    paddingVertical: spacing.xs,
+    paddingHorizontal: spacing.sm,
+  },
+  deleteBtnText: { color: colors.error, fontSize: typography.fontSizes.sm, fontWeight: typography.fontWeights.medium },
   shopName: { fontSize: typography.fontSizes.xxl, fontWeight: typography.fontWeights.bold, color: colors.primary },
   shopLocation: { fontSize: typography.fontSizes.base, color: colors.textSecondary },
   shopAddress: { fontSize: typography.fontSizes.sm, color: colors.textMuted },
