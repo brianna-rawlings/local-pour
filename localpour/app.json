@@ -27,7 +27,8 @@
         {
           "photosPermission": "Daily Drip needs photo library access to add photos to your reviews."
         }
-      ]
+      ],
+      "expo-font"
     ],
     "ios": {
       "supportsTablet": true,

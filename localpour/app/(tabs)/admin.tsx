@@ -8,9 +8,10 @@ import {
   ActivityIndicator,
   Alert,
 } from 'react-native';
+import { router } from 'expo-router';
 import { supabase } from '../../lib/supabase';
 import { CoffeeShop } from '../../types/database';
-import { colors, typography, spacing, radius } from '../../constants/theme';
+import { colors, fonts, typography, spacing, radius, shadows } from '../../constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 
 export default function AdminScreen() {
@@ -68,14 +69,21 @@ export default function AdminScreen() {
 
   const renderShop = ({ item }: { item: CoffeeShop }) => (
     <View style={styles.card}>
-      <View style={styles.cardInfo}>
-        <Text style={styles.shopName}>{item.name}</Text>
-        <Text style={styles.shopLocation}>{item.city}, {item.state}</Text>
-        <Text style={styles.shopAddress} numberOfLines={1}>{item.address}</Text>
+      <View style={styles.cardHeader}>
+        <View style={styles.cardInfo}>
+          <Text style={styles.shopName}>{item.name}</Text>
+          <Text style={styles.shopLocation}>{item.city}, {item.state}</Text>
+          <Text style={styles.shopAddress} numberOfLines={1}>{item.address}</Text>
+        </View>
+        <View style={styles.pendingBadge}>
+          <Text style={styles.pendingBadgeText}>Pending</Text>
+        </View>
       </View>
       <View style={styles.actions}>
         {actionLoading === item.id ? (
-          <ActivityIndicator color={colors.accent} />
+          <View style={styles.actionLoading}>
+            <ActivityIndicator color={colors.accent} />
+          </View>
         ) : (
           <>
             <TouchableOpacity style={styles.approveBtn} onPress={() => approve(item)}>
@@ -94,10 +102,29 @@ export default function AdminScreen() {
 
   return (
     <View style={styles.container}>
+      {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.title}>Admin Panel</Text>
+        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
+          <Ionicons name="arrow-back" size={22} color={colors.primary} />
+        </TouchableOpacity>
+        <View style={styles.headerTitle}>
+          <Text style={styles.title}>Admin Panel</Text>
+          {!loading && (
+            <View style={[
+              styles.countBadge,
+              pendingShops.length === 0 && styles.countBadgeEmpty,
+            ]}>
+              <Text style={[
+                styles.countBadgeText,
+                pendingShops.length === 0 && styles.countBadgeTextEmpty,
+              ]}>
+                {pendingShops.length}
+              </Text>
+            </View>
+          )}
+        </View>
         <Text style={styles.subtitle}>
-          {loading ? '...' : `${pendingShops.length} shop${pendingShops.length !== 1 ? 's' : ''} pending approval`}
+          {loading ? 'Loading...' : `${pendingShops.length} shop${pendingShops.length !== 1 ? 's' : ''} pending approval`}
         </Text>
       </View>
 
@@ -113,7 +140,9 @@ export default function AdminScreen() {
           contentContainerStyle={styles.list}
           ListEmptyComponent={
             <View style={styles.empty}>
-              <Ionicons name="checkmark-circle-outline" size={48} color={colors.border} />
+              <View style={styles.emptyIcon}>
+                <Ionicons name="checkmark-circle-outline" size={40} color={colors.accent} />
+              </View>
               <Text style={styles.emptyTitle}>All caught up!</Text>
               <Text style={styles.emptyText}>No shops waiting for approval.</Text>
             </View>
@@ -125,42 +154,134 @@ export default function AdminScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background },
-  centered: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  container: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  centered: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   header: {
     paddingHorizontal: spacing.md,
     paddingTop: 60,
     paddingBottom: spacing.md,
+    backgroundColor: colors.background,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
+    gap: 2,
   },
-  title: { fontSize: typography.fontSizes.xl, fontWeight: typography.fontWeights.bold, color: colors.primary },
-  subtitle: { fontSize: typography.fontSizes.sm, color: colors.textSecondary, marginTop: 2 },
-  list: { padding: spacing.md, gap: spacing.sm },
-  card: {
-    backgroundColor: colors.surface,
-    borderRadius: radius.md,
+  backBtn: {
+    marginBottom: spacing.xs,
+  },
+  headerTitle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  title: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.xxl,
+    color: colors.primary,
+    letterSpacing: 0.3,
+  },
+  countBadge: {
+    backgroundColor: colors.accent,
+    borderRadius: radius.full,
+    minWidth: 26,
+    height: 26,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: spacing.sm,
+  },
+  countBadgeEmpty: {
+    backgroundColor: colors.surfaceAlt,
+  },
+  countBadgeText: {
+    fontFamily: fonts.bodySemibold,
+    fontSize: typography.fontSizes.sm,
+    color: colors.surface,
+  },
+  countBadgeTextEmpty: {
+    color: colors.textMuted,
+  },
+  subtitle: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.sm,
+    color: colors.textSecondary,
+    marginTop: 2,
+  },
+  list: {
     padding: spacing.md,
-    borderWidth: 1,
-    borderColor: colors.border,
     gap: spacing.md,
   },
-  cardInfo: { gap: 2 },
-  shopName: { fontSize: typography.fontSizes.md, fontWeight: typography.fontWeights.semibold, color: colors.primary },
-  shopLocation: { fontSize: typography.fontSizes.sm, color: colors.textSecondary },
-  shopAddress: { fontSize: typography.fontSizes.xs, color: colors.textMuted },
-  actions: { flexDirection: 'row', gap: spacing.sm },
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    padding: spacing.md,
+    gap: spacing.md,
+    ...shadows.sm,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    gap: spacing.sm,
+  },
+  cardInfo: { flex: 1, gap: 2 },
+  shopName: {
+    fontFamily: fonts.bodySemibold,
+    fontSize: typography.fontSizes.md,
+    color: colors.primary,
+  },
+  shopLocation: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.sm,
+    color: colors.textSecondary,
+  },
+  shopAddress: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.xs,
+    color: colors.textMuted,
+  },
+  pendingBadge: {
+    backgroundColor: colors.accentPale,
+    borderRadius: radius.full,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 3,
+    borderWidth: 1,
+    borderColor: colors.accentLight,
+  },
+  pendingBadgeText: {
+    fontFamily: fonts.bodySemibold,
+    fontSize: typography.fontSizes.xs,
+    color: colors.accent,
+  },
+  actions: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  actionLoading: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: spacing.sm,
+  },
   approveBtn: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.xs,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.success,
     borderRadius: radius.md,
     paddingVertical: spacing.sm,
   },
-  approveBtnText: { color: colors.surface, fontWeight: typography.fontWeights.semibold, fontSize: typography.fontSizes.sm },
+  approveBtnText: {
+    fontFamily: fonts.bodySemibold,
+    color: colors.surface,
+    fontSize: typography.fontSizes.sm,
+  },
   rejectBtn: {
     flex: 1,
     flexDirection: 'row',
@@ -170,11 +291,38 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderRadius: radius.md,
     paddingVertical: spacing.sm,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.error,
   },
-  rejectBtnText: { color: colors.error, fontWeight: typography.fontWeights.semibold, fontSize: typography.fontSizes.sm },
-  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md, paddingTop: 80 },
-  emptyTitle: { fontSize: typography.fontSizes.lg, fontWeight: typography.fontWeights.semibold, color: colors.primary },
-  emptyText: { fontSize: typography.fontSizes.sm, color: colors.textSecondary },
+  rejectBtnText: {
+    fontFamily: fonts.bodySemibold,
+    color: colors.error,
+    fontSize: typography.fontSizes.sm,
+  },
+  empty: {
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingTop: 80,
+    paddingHorizontal: spacing.xl,
+  },
+  emptyIcon: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    backgroundColor: colors.accentPale,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: spacing.sm,
+  },
+  emptyTitle: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.lg,
+    color: colors.primary,
+  },
+  emptyText: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.sm,
+    color: colors.textSecondary,
+    textAlign: 'center',
+  },
 });

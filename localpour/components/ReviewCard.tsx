@@ -3,7 +3,7 @@ import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
 import { supabase } from '../lib/supabase';
 import { ReviewWithDetails } from '../types/database';
-import { colors, typography, spacing, radius } from '../constants/theme';
+import { colors, fonts, typography, spacing, radius, shadows } from '../constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 
 interface Props {
@@ -35,53 +35,60 @@ export default function ReviewCard({ review, hideShopName }: Props) {
     year: 'numeric',
   });
 
+  const displayName = review.profiles?.display_name ?? review.profiles?.username ?? '?';
+  const initial = displayName.charAt(0).toUpperCase();
+
   return (
     <View style={styles.card}>
-      {/* Header */}
-      <View style={styles.cardHeader}>
-        <View style={styles.avatar}>
-          <Text style={styles.avatarText}>
-            {(review.profiles?.display_name ?? review.profiles?.username ?? '?').charAt(0).toUpperCase()}
-          </Text>
-        </View>
-        <View style={styles.userInfo}>
-          <Text style={styles.displayName}>{review.profiles?.display_name ?? review.profiles?.username}</Text>
-          <Text style={styles.username}>@{review.profiles?.username}</Text>
-        </View>
-        <View style={styles.ratingBadge}>
-          <Text style={styles.ratingText}>{review.rating}</Text>
-          <Text style={styles.ratingDenom}>/10</Text>
-        </View>
-      </View>
-
-      {/* Shop name (shown in feed, hidden on shop detail page) */}
-      {!hideShopName && review.coffee_shops && (
-        <TouchableOpacity onPress={() => router.push(`/shop/${review.coffee_shops.id}`)}>
-          <Text style={styles.shopName}>
-            {review.coffee_shops.name} · <Text style={styles.shopLocation}>{review.coffee_shops.city}, {review.coffee_shops.state}</Text>
-          </Text>
-        </TouchableOpacity>
-      )}
-
-      {/* Photo */}
+      {/* Full-bleed photo at top */}
       {review.photo_url && (
         <Image source={{ uri: review.photo_url }} style={styles.photo} resizeMode="cover" />
       )}
 
-      {/* Body */}
-      {review.body ? <Text style={styles.body}>{review.body}</Text> : null}
+      <View style={styles.cardBody}>
+        {/* Shop name link */}
+        {!hideShopName && review.coffee_shops && (
+          <TouchableOpacity
+            onPress={() => router.push(`/shop/${review.coffee_shops!.id}`)}
+            style={styles.shopLink}
+          >
+            <Text style={styles.shopName}>{review.coffee_shops.name}</Text>
+            <Text style={styles.shopLocation}>
+              {review.coffee_shops.city}, {review.coffee_shops.state}
+            </Text>
+          </TouchableOpacity>
+        )}
 
-      {/* Footer */}
-      <View style={styles.footer}>
-        <Text style={styles.date}>{formattedDate}</Text>
-        <TouchableOpacity style={styles.likeBtn} onPress={toggleLike}>
-          <Ionicons
-            name={liked ? 'heart' : 'heart-outline'}
-            size={18}
-            color={liked ? colors.error : colors.textMuted}
-          />
-          {likeCount > 0 && <Text style={styles.likeCount}>{likeCount}</Text>}
-        </TouchableOpacity>
+        {/* Author row */}
+        <View style={styles.authorRow}>
+          <View style={styles.avatar}>
+            <Text style={styles.avatarText}>{initial}</Text>
+          </View>
+          <View style={styles.userInfo}>
+            <Text style={styles.displayName}>{displayName}</Text>
+            <Text style={styles.date}>{formattedDate}</Text>
+          </View>
+          <View style={styles.ratingBadge}>
+            <Text style={styles.ratingText}>{review.rating}</Text>
+            <Text style={styles.ratingDenom}>/10</Text>
+          </View>
+        </View>
+
+        {/* Body */}
+        {review.body ? <Text style={styles.body}>{review.body}</Text> : null}
+
+        {/* Footer */}
+        <View style={styles.footer}>
+          <View style={styles.footerLeft} />
+          <TouchableOpacity style={styles.likeBtn} onPress={toggleLike}>
+            <Ionicons
+              name={liked ? 'heart' : 'heart-outline'}
+              size={20}
+              color={liked ? '#E05858' : colors.textMuted}
+            />
+            {likeCount > 0 && <Text style={styles.likeCount}>{likeCount}</Text>}
+          </TouchableOpacity>
+        </View>
       </View>
     </View>
   );
@@ -91,43 +98,115 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
     marginHorizontal: spacing.md,
-    marginVertical: spacing.xs,
-    borderRadius: radius.md,
+    marginVertical: spacing.sm,
+    borderRadius: radius.lg,
+    overflow: 'hidden',
+    ...shadows.md,
+  },
+  photo: {
+    width: '100%',
+    height: 220,
+  },
+  cardBody: {
     padding: spacing.md,
-    borderWidth: 1,
-    borderColor: colors.border,
     gap: spacing.sm,
   },
-  cardHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  shopLink: {
+    paddingBottom: spacing.xs,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.borderLight,
+    marginBottom: spacing.xs,
+  },
+  shopName: {
+    fontFamily: fonts.bodySemibold,
+    fontSize: typography.fontSizes.sm,
+    color: colors.accent,
+    letterSpacing: 0.2,
+  },
+  shopLocation: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.xs,
+    color: colors.textMuted,
+    marginTop: 1,
+  },
+  authorRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
   avatar: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: colors.accent,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: colors.accentPale,
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: 1.5,
+    borderColor: colors.accentLight,
   },
-  avatarText: { color: colors.surface, fontWeight: typography.fontWeights.bold, fontSize: typography.fontSizes.md },
-  userInfo: { flex: 1 },
-  displayName: { fontSize: typography.fontSizes.base, fontWeight: typography.fontWeights.semibold, color: colors.primary },
-  username: { fontSize: typography.fontSizes.xs, color: colors.textMuted },
+  avatarText: {
+    fontFamily: fonts.heading,
+    color: colors.accent,
+    fontSize: typography.fontSizes.base,
+  },
+  userInfo: {
+    flex: 1,
+  },
+  displayName: {
+    fontFamily: fonts.bodySemibold,
+    fontSize: typography.fontSizes.base,
+    color: colors.primary,
+  },
+  date: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.xs,
+    color: colors.textMuted,
+    marginTop: 1,
+  },
   ratingBadge: {
     flexDirection: 'row',
     alignItems: 'baseline',
     gap: 1,
     backgroundColor: colors.accent,
-    borderRadius: radius.sm,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 3,
+    borderRadius: radius.full,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
   },
-  ratingText: { fontSize: typography.fontSizes.md, fontWeight: typography.fontWeights.bold, color: colors.surface },
-  ratingDenom: { fontSize: typography.fontSizes.xs, color: colors.surface, opacity: 0.8 },
-  shopName: { fontSize: typography.fontSizes.sm, fontWeight: typography.fontWeights.medium, color: colors.accent },
-  shopLocation: { fontWeight: typography.fontWeights.regular, color: colors.textSecondary },
-  photo: { width: '100%', height: 200, borderRadius: radius.sm },
-  body: { fontSize: typography.fontSizes.base, color: colors.text, lineHeight: 22 },
-  footer: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: spacing.xs },
-  date: { fontSize: typography.fontSizes.xs, color: colors.textMuted },
-  likeBtn: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  likeCount: { fontSize: typography.fontSizes.sm, color: colors.textMuted },
+  ratingText: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.md,
+    color: colors.surface,
+  },
+  ratingDenom: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.xs,
+    color: colors.surface,
+    opacity: 0.85,
+  },
+  body: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.base,
+    color: colors.text,
+    lineHeight: 23,
+  },
+  footer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: spacing.xs,
+  },
+  footerLeft: {
+    flex: 1,
+  },
+  likeBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    padding: spacing.xs,
+  },
+  likeCount: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.sm,
+    color: colors.textMuted,
+  },
 });

@@ -11,7 +11,7 @@ import {
 import { router } from 'expo-router';
 import { supabase } from '../../lib/supabase';
 import { Profile, ReviewWithDetails } from '../../types/database';
-import { colors, typography, spacing, radius } from '../../constants/theme';
+import { colors, fonts, typography, spacing, radius, shadows } from '../../constants/theme';
 import ReviewCard from '../../components/ReviewCard';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -56,17 +56,33 @@ export default function ProfileScreen() {
     );
   }
 
+  const displayName = profile?.display_name ?? profile?.username ?? '?';
+  const initial = displayName.charAt(0).toUpperCase();
+
   const ListHeader = (
-    <View style={styles.profileHeader}>
-      <View style={styles.avatarPlaceholder}>
-        <Text style={styles.avatarInitial}>
-          {profile?.display_name?.charAt(0).toUpperCase() ?? '?'}
-        </Text>
+    <View>
+      {/* Page header */}
+      <View style={styles.pageHeader}>
+        <Text style={styles.pageTitle}>Profile</Text>
+        <TouchableOpacity onPress={signOut} style={styles.signOutBtn}>
+          <Ionicons name="log-out-outline" size={20} color={colors.textSecondary} />
+        </TouchableOpacity>
       </View>
-      <Text style={styles.displayName}>{profile?.display_name ?? profile?.username}</Text>
-      <Text style={styles.username}>@{profile?.username}</Text>
-      {profile?.bio ? <Text style={styles.bio}>{profile.bio}</Text> : null}
-      <View style={styles.stats}>
+
+      {/* Avatar & identity */}
+      <View style={styles.identitySection}>
+        <View style={styles.avatarOuter}>
+          <View style={styles.avatar}>
+            <Text style={styles.avatarInitial}>{initial}</Text>
+          </View>
+        </View>
+        <Text style={styles.displayName}>{displayName}</Text>
+        <Text style={styles.username}>@{profile?.username}</Text>
+        {profile?.bio ? <Text style={styles.bio}>{profile.bio}</Text> : null}
+      </View>
+
+      {/* Stats row */}
+      <View style={styles.statsCard}>
         <View style={styles.stat}>
           <Text style={styles.statNumber}>{profile?.review_count ?? 0}</Text>
           <Text style={styles.statLabel}>Reviews</Text>
@@ -82,25 +98,31 @@ export default function ProfileScreen() {
           <Text style={styles.statLabel}>Following</Text>
         </View>
       </View>
+
+      {/* Admin panel link */}
       {profile?.is_admin && (
-        <TouchableOpacity style={styles.adminBtn} onPress={() => router.push('/admin')}>
-          <Ionicons name="shield-checkmark-outline" size={16} color={colors.accent} />
+        <TouchableOpacity
+          style={styles.adminBtn}
+          onPress={() => router.push('/admin')}
+        >
+          <Ionicons name="shield-checkmark-outline" size={18} color={colors.accent} />
           <Text style={styles.adminBtnText}>Admin Panel</Text>
+          <Ionicons name="chevron-forward" size={16} color={colors.accent} style={{ marginLeft: 'auto' }} />
         </TouchableOpacity>
       )}
-      <TouchableOpacity style={styles.signOutBtn} onPress={signOut}>
-        <Ionicons name="log-out-outline" size={16} color={colors.textSecondary} />
-        <Text style={styles.signOutText}>Sign out</Text>
-      </TouchableOpacity>
-      <Text style={styles.reviewsHeading}>My Reviews</Text>
+
+      {/* Reviews heading */}
+      <View style={styles.reviewsHeadingRow}>
+        <Text style={styles.reviewsHeading}>My Reviews</Text>
+        {reviews.length > 0 && (
+          <Text style={styles.reviewsCount}>{reviews.length}</Text>
+        )}
+      </View>
     </View>
   );
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Profile</Text>
-      </View>
       <FlatList
         data={reviews}
         keyExtractor={(item) => item.id}
@@ -109,7 +131,11 @@ export default function ProfileScreen() {
         contentContainerStyle={styles.list}
         ListEmptyComponent={
           <View style={styles.empty}>
-            <Text style={styles.emptyText}>No reviews yet. Go find a great local shop!</Text>
+            <View style={styles.emptyIcon}>
+              <Text style={styles.emptyIconText}>☕</Text>
+            </View>
+            <Text style={styles.emptyTitle}>No reviews yet</Text>
+            <Text style={styles.emptyText}>Go find a great local shop and share your experience!</Text>
           </View>
         }
       />
@@ -118,47 +144,180 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background },
-  centered: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.background },
-  header: {
+  container: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  centered: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.background,
+  },
+  pageHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingHorizontal: spacing.md,
     paddingTop: 60,
     paddingBottom: spacing.md,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
-  title: { fontSize: typography.fontSizes.xl, fontWeight: typography.fontWeights.bold, color: colors.primary },
-  list: { paddingBottom: spacing.xl },
-  profileHeader: { alignItems: 'center', padding: spacing.xl, gap: spacing.sm },
-  avatarPlaceholder: {
+  pageTitle: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.xl,
+    color: colors.primary,
+  },
+  signOutBtn: {
+    padding: spacing.xs,
+  },
+  list: {
+    paddingBottom: spacing.xl,
+  },
+  identitySection: {
+    alignItems: 'center',
+    paddingVertical: spacing.xl,
+    paddingHorizontal: spacing.md,
+    gap: spacing.xs,
+  },
+  avatarOuter: {
+    padding: 3,
+    borderRadius: 999,
+    borderWidth: 2,
+    borderColor: colors.accentLight,
+    marginBottom: spacing.sm,
+  },
+  avatar: {
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: colors.accent,
+    backgroundColor: colors.accentPale,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  avatarInitial: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.xxl,
+    color: colors.accent,
+  },
+  displayName: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.xl,
+    color: colors.primary,
+    letterSpacing: 0.3,
+    marginTop: spacing.xs,
+  },
+  username: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.base,
+    color: colors.textSecondary,
+  },
+  bio: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.base,
+    color: colors.textSecondary,
+    textAlign: 'center',
+    marginTop: spacing.xs,
+  },
+  statsCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.surface,
+    marginHorizontal: spacing.md,
+    borderRadius: radius.lg,
+    padding: spacing.md,
+    ...shadows.sm,
+  },
+  stat: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 2,
+  },
+  statNumber: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.xl,
+    color: colors.primary,
+  },
+  statLabel: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.xs,
+    color: colors.textMuted,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  statDivider: {
+    width: 1,
+    height: 36,
+    backgroundColor: colors.border,
+  },
+  adminBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    backgroundColor: colors.accentPale,
+    marginHorizontal: spacing.md,
+    marginTop: spacing.md,
+    borderRadius: radius.lg,
+    padding: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.accentLight,
+  },
+  adminBtnText: {
+    fontFamily: fonts.bodySemibold,
+    color: colors.accent,
+    fontSize: typography.fontSizes.base,
+  },
+  reviewsHeadingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.lg,
+    paddingBottom: spacing.sm,
+  },
+  reviewsHeading: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.lg,
+    color: colors.primary,
+  },
+  reviewsCount: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.sm,
+    color: colors.textMuted,
+    marginLeft: spacing.sm,
+    backgroundColor: colors.surfaceAlt,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 2,
+    borderRadius: radius.full,
+  },
+  empty: {
+    alignItems: 'center',
+    paddingVertical: spacing.xxl,
+    paddingHorizontal: spacing.xl,
+    gap: spacing.sm,
+  },
+  emptyIcon: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: colors.accentPale,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: spacing.sm,
   },
-  avatarInitial: { fontSize: typography.fontSizes.xxl, fontWeight: typography.fontWeights.bold, color: colors.surface },
-  displayName: { fontSize: typography.fontSizes.xl, fontWeight: typography.fontWeights.bold, color: colors.primary },
-  username: { fontSize: typography.fontSizes.base, color: colors.textSecondary },
-  bio: { fontSize: typography.fontSizes.base, color: colors.textSecondary, textAlign: 'center' },
-  stats: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, marginTop: spacing.sm },
-  stat: { alignItems: 'center' },
-  statNumber: { fontSize: typography.fontSizes.xl, fontWeight: typography.fontWeights.bold, color: colors.primary },
-  statLabel: { fontSize: typography.fontSizes.xs, color: colors.textMuted, textTransform: 'uppercase' },
-  statDivider: { width: 1, height: 32, backgroundColor: colors.border },
-  adminBtn: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginTop: spacing.sm },
-  adminBtnText: { color: colors.accent, fontSize: typography.fontSizes.sm, fontWeight: typography.fontWeights.semibold },
-  signOutBtn: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginTop: spacing.sm },
-  signOutText: { color: colors.textSecondary, fontSize: typography.fontSizes.sm },
-  reviewsHeading: {
-    alignSelf: 'flex-start',
-    fontSize: typography.fontSizes.md,
-    fontWeight: typography.fontWeights.semibold,
-    color: colors.primary,
-    marginTop: spacing.md,
+  emptyIconText: {
+    fontSize: 28,
   },
-  empty: { padding: spacing.xl, alignItems: 'center' },
-  emptyText: { color: colors.textMuted, textAlign: 'center' },
+  emptyTitle: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.lg,
+    color: colors.primary,
+  },
+  emptyText: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.base,
+    color: colors.textSecondary,
+    textAlign: 'center',
+    lineHeight: 22,
+  },
 });

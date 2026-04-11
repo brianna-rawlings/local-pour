@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { supabase } from '../../lib/supabase';
 import { ReviewWithDetails } from '../../types/database';
-import { colors, typography, spacing } from '../../constants/theme';
+import { colors, fonts, typography, spacing, shadows } from '../../constants/theme';
 import ReviewCard from '../../components/ReviewCard';
 
 export default function FeedScreen() {
@@ -60,17 +60,30 @@ export default function FeedScreen() {
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.logo}>Daily Drip</Text>
+        <Text style={styles.logoSub}>Your coffee feed</Text>
       </View>
       <FlatList
         data={reviews}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => <ReviewCard review={item} />}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.accent} />}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={colors.accent}
+            colors={[colors.accent]}
+          />
+        }
         contentContainerStyle={reviews.length === 0 ? styles.emptyContainer : styles.list}
         ListEmptyComponent={
           <View style={styles.empty}>
+            <View style={styles.emptyIcon}>
+              <Text style={styles.emptyIconText}>☕</Text>
+            </View>
             <Text style={styles.emptyTitle}>Your feed is empty</Text>
-            <Text style={styles.emptyText}>Follow other coffee lovers or leave your first review to get started.</Text>
+            <Text style={styles.emptyText}>
+              Follow other coffee lovers or leave your first review to get started.
+            </Text>
           </View>
         }
       />
@@ -79,24 +92,76 @@ export default function FeedScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background },
-  centered: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.background },
+  container: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  centered: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.background,
+  },
   header: {
     paddingHorizontal: spacing.md,
     paddingTop: 60,
     paddingBottom: spacing.md,
     backgroundColor: colors.background,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
+    ...shadows.sm,
+    shadowOffset: { width: 0, height: 2 },
   },
   logo: {
-    fontSize: typography.fontSizes.xl,
-    fontWeight: typography.fontWeights.bold,
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.xxl,
     color: colors.primary,
+    letterSpacing: 0.5,
   },
-  list: { paddingVertical: spacing.sm },
-  emptyContainer: { flex: 1 },
-  empty: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: spacing.xl, marginTop: 80 },
-  emptyTitle: { fontSize: typography.fontSizes.lg, fontWeight: typography.fontWeights.semibold, color: colors.primary, marginBottom: spacing.sm },
-  emptyText: { fontSize: typography.fontSizes.base, color: colors.textSecondary, textAlign: 'center', lineHeight: 22 },
+  logoSub: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.xs,
+    color: colors.textMuted,
+    marginTop: 1,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+  },
+  list: {
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.xl,
+  },
+  emptyContainer: {
+    flex: 1,
+  },
+  empty: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: spacing.xl,
+    marginTop: 60,
+  },
+  emptyIcon: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    backgroundColor: colors.accentPale,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: spacing.lg,
+  },
+  emptyIconText: {
+    fontSize: 32,
+  },
+  emptyTitle: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.xl,
+    color: colors.primary,
+    marginBottom: spacing.sm,
+    textAlign: 'center',
+  },
+  emptyText: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.base,
+    color: colors.textSecondary,
+    textAlign: 'center',
+    lineHeight: 23,
+  },
 });

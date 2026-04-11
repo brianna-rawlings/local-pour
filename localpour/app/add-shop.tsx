@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { router } from 'expo-router';
 import { supabase } from '../lib/supabase';
-import { colors, typography, spacing, radius } from '../constants/theme';
+import { colors, fonts, typography, spacing, radius, shadows } from '../constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 
 const GOOGLE_KEY = process.env.EXPO_PUBLIC_GOOGLE_PLACES_API_KEY;
@@ -130,7 +130,7 @@ export default function AddShopScreen() {
       if (error) throw error;
 
       Alert.alert(
-        '☕ Shop submitted!',
+        'Shop submitted!',
         `${selectedPlace.name} has been submitted for review. It'll appear on the map once approved!`,
         [{ text: 'OK', onPress: () => router.back() }]
       );
@@ -151,12 +151,15 @@ export default function AddShopScreen() {
           <Ionicons name="arrow-back" size={22} color={colors.primary} />
         </TouchableOpacity>
         <Text style={styles.title}>Add a Shop</Text>
-        <Text style={styles.subtitle}>Search for an independent coffee shop to add to Daily Drip.</Text>
+        <Text style={styles.subtitle}>
+          Search for an independent coffee shop to add to Daily Drip.
+        </Text>
       </View>
 
       {/* Search */}
       <View style={styles.searchSection}>
-        <View style={styles.searchRow}>
+        <View style={styles.searchPill}>
+          <Ionicons name="search" size={16} color={colors.textMuted} style={styles.searchIcon} />
           <TextInput
             style={styles.searchInput}
             placeholder="e.g. Brickhouse Coffee Indianapolis"
@@ -167,17 +170,23 @@ export default function AddShopScreen() {
             returnKeyType="search"
             autoFocus
           />
-          <TouchableOpacity style={styles.searchBtn} onPress={searchPlaces} disabled={searching}>
+          <TouchableOpacity
+            style={styles.searchSubmitBtn}
+            onPress={searchPlaces}
+            disabled={searching}
+          >
             {searching
               ? <ActivityIndicator size="small" color={colors.surface} />
-              : <Ionicons name="search" size={18} color={colors.surface} />
+              : <Ionicons name="arrow-forward" size={16} color={colors.surface} />
             }
           </TouchableOpacity>
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+      >
         {/* Search results */}
         {results.length > 0 && !selectedPlace && (
           <View style={styles.section}>
@@ -190,7 +199,9 @@ export default function AddShopScreen() {
               >
                 <View style={styles.resultInfo}>
                   <Text style={styles.resultName}>{place.name}</Text>
-                  <Text style={styles.resultAddress} numberOfLines={2}>{place.formatted_address}</Text>
+                  <Text style={styles.resultAddress} numberOfLines={2}>
+                    {place.formatted_address}
+                  </Text>
                 </View>
                 {loadingDetails
                   ? <ActivityIndicator size="small" color={colors.accent} />
@@ -214,32 +225,44 @@ export default function AddShopScreen() {
           <View style={styles.section}>
             <Text style={styles.sectionLabel}>Confirm Shop</Text>
             <View style={styles.previewCard}>
+              {/* Shop name large */}
               <Text style={styles.previewName}>{selectedPlace.name}</Text>
-              <View style={styles.detailRow}>
-                <Ionicons name="location-outline" size={16} color={colors.textMuted} />
-                <Text style={styles.detailText}>{selectedPlace.formatted_address}</Text>
+
+              {/* Details */}
+              <View style={styles.detailsGroup}>
+                <View style={styles.detailRow}>
+                  <View style={styles.detailIconWrap}>
+                    <Ionicons name="location-outline" size={16} color={colors.accent} />
+                  </View>
+                  <Text style={styles.detailText}>{selectedPlace.formatted_address}</Text>
+                </View>
+                {selectedPlace.formatted_phone_number && (
+                  <View style={styles.detailRow}>
+                    <View style={styles.detailIconWrap}>
+                      <Ionicons name="call-outline" size={16} color={colors.accent} />
+                    </View>
+                    <Text style={styles.detailText}>{selectedPlace.formatted_phone_number}</Text>
+                  </View>
+                )}
+                {selectedPlace.website && (
+                  <View style={styles.detailRow}>
+                    <View style={styles.detailIconWrap}>
+                      <Ionicons name="globe-outline" size={16} color={colors.accent} />
+                    </View>
+                    <Text style={styles.detailText} numberOfLines={1}>{selectedPlace.website}</Text>
+                  </View>
+                )}
               </View>
-              {selectedPlace.formatted_phone_number && (
-                <View style={styles.detailRow}>
-                  <Ionicons name="call-outline" size={16} color={colors.textMuted} />
-                  <Text style={styles.detailText}>{selectedPlace.formatted_phone_number}</Text>
-                </View>
-              )}
-              {selectedPlace.website && (
-                <View style={styles.detailRow}>
-                  <Ionicons name="globe-outline" size={16} color={colors.textMuted} />
-                  <Text style={styles.detailText} numberOfLines={1}>{selectedPlace.website}</Text>
-                </View>
-              )}
 
               <TouchableOpacity style={styles.addBtn} onPress={addShop} disabled={adding}>
-                {adding
-                  ? <ActivityIndicator color={colors.surface} />
-                  : <>
-                      <Ionicons name="add-circle-outline" size={20} color={colors.surface} />
-                      <Text style={styles.addBtnText}>Add to Daily Drip</Text>
-                    </>
-                }
+                {adding ? (
+                  <ActivityIndicator color={colors.surface} />
+                ) : (
+                  <>
+                    <Ionicons name="cafe-outline" size={20} color={colors.surface} />
+                    <Text style={styles.addBtnText}>Add to Daily Drip</Text>
+                  </>
+                )}
               </TouchableOpacity>
 
               <TouchableOpacity style={styles.cancelBtn} onPress={() => setSelectedPlace(null)}>
@@ -252,7 +275,9 @@ export default function AddShopScreen() {
         {/* Empty state */}
         {results.length === 0 && !searching && !selectedPlace && query.length === 0 && (
           <View style={styles.emptyState}>
-            <Ionicons name="cafe-outline" size={48} color={colors.border} />
+            <View style={styles.emptyIcon}>
+              <Ionicons name="cafe-outline" size={36} color={colors.accent} />
+            </View>
             <Text style={styles.emptyTitle}>Search for a shop</Text>
             <Text style={styles.emptyText}>
               Type the name and city of the coffee shop you want to add. Be specific for best results!
@@ -265,7 +290,10 @@ export default function AddShopScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background },
+  container: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
   header: {
     paddingHorizontal: spacing.md,
     paddingTop: 60,
@@ -274,77 +302,184 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.border,
     gap: spacing.xs,
   },
-  backBtn: { marginBottom: spacing.xs },
-  title: { fontSize: typography.fontSizes.xl, fontWeight: typography.fontWeights.bold, color: colors.primary },
-  subtitle: { fontSize: typography.fontSizes.sm, color: colors.textSecondary },
-  searchSection: { padding: spacing.md, borderBottomWidth: 1, borderBottomColor: colors.border },
-  searchRow: { flexDirection: 'row', gap: spacing.sm },
+  backBtn: {
+    marginBottom: spacing.xs,
+  },
+  title: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.xxl,
+    color: colors.primary,
+    letterSpacing: 0.3,
+  },
+  subtitle: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.sm,
+    color: colors.textSecondary,
+  },
+  searchSection: {
+    padding: spacing.md,
+    paddingBottom: spacing.sm,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  searchPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.surface,
+    borderRadius: radius.full,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 10,
+    ...shadows.sm,
+  },
+  searchIcon: {
+    marginRight: spacing.sm,
+  },
   searchInput: {
     flex: 1,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
     fontSize: typography.fontSizes.base,
+    fontFamily: fonts.body,
     color: colors.text,
+    padding: 0,
   },
-  searchBtn: {
+  searchSubmitBtn: {
     backgroundColor: colors.accent,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.md,
+    borderRadius: radius.full,
+    width: 30,
+    height: 30,
+    alignItems: 'center',
     justifyContent: 'center',
   },
-  content: { padding: spacing.md, gap: spacing.md },
+  content: {
+    padding: spacing.md,
+    gap: spacing.md,
+    paddingBottom: spacing.xxl,
+  },
   section: { gap: spacing.sm },
   sectionLabel: {
+    fontFamily: fonts.bodySemibold,
     fontSize: typography.fontSizes.xs,
-    fontWeight: typography.fontWeights.semibold,
     color: colors.textSecondary,
     textTransform: 'uppercase',
-    letterSpacing: 0.8,
+    letterSpacing: 1,
   },
   resultCard: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.surface,
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     padding: spacing.md,
-    borderWidth: 1,
-    borderColor: colors.border,
     gap: spacing.sm,
+    ...shadows.sm,
   },
   resultInfo: { flex: 1 },
-  resultName: { fontSize: typography.fontSizes.base, fontWeight: typography.fontWeights.semibold, color: colors.primary },
-  resultAddress: { fontSize: typography.fontSizes.xs, color: colors.textMuted, marginTop: 2 },
-  centered: { alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.xl },
-  loadingText: { color: colors.textSecondary, fontSize: typography.fontSizes.sm },
+  resultName: {
+    fontFamily: fonts.bodySemibold,
+    fontSize: typography.fontSizes.base,
+    color: colors.primary,
+  },
+  resultAddress: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.xs,
+    color: colors.textMuted,
+    marginTop: 2,
+  },
+  centered: {
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingVertical: spacing.xl,
+  },
+  loadingText: {
+    fontFamily: fonts.body,
+    color: colors.textSecondary,
+    fontSize: typography.fontSizes.sm,
+  },
   previewCard: {
     backgroundColor: colors.surface,
-    borderRadius: radius.lg,
+    borderRadius: radius.xl,
     padding: spacing.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
     gap: spacing.md,
+    ...shadows.md,
   },
-  previewName: { fontSize: typography.fontSizes.xl, fontWeight: typography.fontWeights.bold, color: colors.primary },
-  detailRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
-  detailText: { flex: 1, fontSize: typography.fontSizes.sm, color: colors.textSecondary },
+  previewName: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.xl,
+    color: colors.primary,
+    lineHeight: 30,
+    letterSpacing: 0.2,
+  },
+  detailsGroup: {
+    gap: spacing.sm,
+    backgroundColor: colors.surfaceWarm,
+    borderRadius: radius.md,
+    padding: spacing.md,
+  },
+  detailRow: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    alignItems: 'flex-start',
+  },
+  detailIconWrap: {
+    width: 24,
+    alignItems: 'center',
+    marginTop: 1,
+  },
+  detailText: {
+    flex: 1,
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.sm,
+    color: colors.textSecondary,
+    lineHeight: 20,
+  },
   addBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.sm,
     backgroundColor: colors.primary,
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     paddingVertical: spacing.md,
     marginTop: spacing.sm,
+    ...shadows.md,
   },
-  addBtnText: { color: colors.surface, fontSize: typography.fontSizes.md, fontWeight: typography.fontWeights.semibold },
-  cancelBtn: { alignItems: 'center', paddingVertical: spacing.sm },
-  cancelText: { color: colors.textSecondary, fontSize: typography.fontSizes.sm },
-  emptyState: { alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xxl },
-  emptyTitle: { fontSize: typography.fontSizes.lg, fontWeight: typography.fontWeights.semibold, color: colors.primary },
-  emptyText: { fontSize: typography.fontSizes.sm, color: colors.textSecondary, textAlign: 'center', lineHeight: 20 },
+  addBtnText: {
+    fontFamily: fonts.bodySemibold,
+    color: colors.surface,
+    fontSize: typography.fontSizes.md,
+    letterSpacing: 0.2,
+  },
+  cancelBtn: {
+    alignItems: 'center',
+    paddingVertical: spacing.sm,
+  },
+  cancelText: {
+    fontFamily: fonts.body,
+    color: colors.textSecondary,
+    fontSize: typography.fontSizes.sm,
+  },
+  emptyState: {
+    alignItems: 'center',
+    gap: spacing.md,
+    paddingVertical: spacing.xxl,
+    paddingHorizontal: spacing.md,
+  },
+  emptyIcon: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    backgroundColor: colors.accentPale,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emptyTitle: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.lg,
+    color: colors.primary,
+  },
+  emptyText: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.sm,
+    color: colors.textSecondary,
+    textAlign: 'center',
+    lineHeight: 21,
+  },
 });

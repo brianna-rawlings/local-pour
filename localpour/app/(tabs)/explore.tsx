@@ -13,8 +13,10 @@ import * as Location from 'expo-location';
 import { router } from 'expo-router';
 import { supabase } from '../../lib/supabase';
 import { CoffeeShop } from '../../types/database';
-import { colors, typography, spacing, radius } from '../../constants/theme';
+import { colors, fonts, typography, spacing, radius, shadows } from '../../constants/theme';
 import { Ionicons } from '@expo/vector-icons';
+
+const WARM_MAP_STYLE = [{"elementType":"geometry","stylers":[{"color":"#f5f0e8"}]},{"elementType":"labels.text.fill","stylers":[{"color":"#523735"}]},{"elementType":"labels.text.stroke","stylers":[{"color":"#f5f1e6"}]},{"featureType":"administrative","elementType":"geometry.stroke","stylers":[{"color":"#c9b2a6"}]},{"featureType":"administrative.land_parcel","elementType":"geometry.stroke","stylers":[{"color":"#dcd2be"}]},{"featureType":"administrative.land_parcel","elementType":"labels.text.fill","stylers":[{"color":"#ae9e90"}]},{"featureType":"landscape.natural","elementType":"geometry","stylers":[{"color":"#dfd2ae"}]},{"featureType":"poi","elementType":"geometry","stylers":[{"color":"#dfd2ae"}]},{"featureType":"poi","elementType":"labels.text.fill","stylers":[{"color":"#93817c"}]},{"featureType":"poi.park","elementType":"geometry.fill","stylers":[{"color":"#a5b076"}]},{"featureType":"poi.park","elementType":"labels.text.fill","stylers":[{"color":"#447530"}]},{"featureType":"road","elementType":"geometry","stylers":[{"color":"#f5f1e6"}]},{"featureType":"road.arterial","elementType":"geometry","stylers":[{"color":"#fdfbe4"}]},{"featureType":"road.highway","elementType":"geometry","stylers":[{"color":"#f8c967"}]},{"featureType":"road.highway","elementType":"geometry.stroke","stylers":[{"color":"#e9bc62"}]},{"featureType":"road.highway.controlled_access","elementType":"geometry","stylers":[{"color":"#e98d58"}]},{"featureType":"road.highway.controlled_access","elementType":"geometry.stroke","stylers":[{"color":"#db8555"}]},{"featureType":"road.local","elementType":"labels.text.fill","stylers":[{"color":"#806b63"}]},{"featureType":"transit.line","elementType":"geometry","stylers":[{"color":"#dfd2ae"}]},{"featureType":"transit.line","elementType":"labels.text.fill","stylers":[{"color":"#8f7d77"}]},{"featureType":"transit.line","elementType":"labels.text.stroke","stylers":[{"color":"#ebe3cd"}]},{"featureType":"transit.station","elementType":"geometry","stylers":[{"color":"#dfd2ae"}]},{"featureType":"water","elementType":"geometry.fill","stylers":[{"color":"#b9d3c2"}]},{"featureType":"water","elementType":"labels.text.fill","stylers":[{"color":"#92998d"}]}];
 
 export default function ExploreScreen() {
   const [shops, setShops] = useState<CoffeeShop[]>([]);
@@ -129,21 +131,21 @@ export default function ExploreScreen() {
   return (
     <View style={styles.container}>
 
-      {/* Search bar */}
+      {/* Floating search bar */}
       <View style={styles.searchOverlay}>
         <View style={styles.searchRow}>
-          <TextInput
-            style={styles.searchInput}
-            placeholder="Search city or shop name..."
-            placeholderTextColor={colors.textMuted}
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            onSubmitEditing={searchShops}
-            returnKeyType="search"
-          />
-          <TouchableOpacity style={styles.searchBtn} onPress={searchShops}>
-            <Ionicons name="search" size={18} color={colors.surface} />
-          </TouchableOpacity>
+          <View style={styles.searchPill}>
+            <Ionicons name="search" size={16} color={colors.textMuted} style={styles.searchIcon} />
+            <TextInput
+              style={styles.searchInput}
+              placeholder="Search city or shop name..."
+              placeholderTextColor={colors.textMuted}
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+              onSubmitEditing={searchShops}
+              returnKeyType="search"
+            />
+          </View>
           <TouchableOpacity style={styles.addShopBtn} onPress={() => router.push('/add-shop')}>
             <Ionicons name="add" size={22} color={colors.surface} />
           </TouchableOpacity>
@@ -164,16 +166,23 @@ export default function ExploreScreen() {
           onRegionChangeComplete={onRegionChangeComplete}
           showsUserLocation
           showsMyLocationButton={false}
+          customMapStyle={WARM_MAP_STYLE}
         >
           {shops.map((shop) => (
             <Marker
               key={shop.id}
               coordinate={{ latitude: shop.lat, longitude: shop.lng }}
-              title={shop.name}
-              description={shop.avg_rating != null ? `${shop.avg_rating}/10 · ${shop.city}` : shop.city}
-              pinColor={selectedShop?.id === shop.id ? colors.primary : colors.accent}
               onPress={() => setSelectedShop(shop)}
-            />
+            >
+              <View style={[
+                styles.markerPin,
+                selectedShop?.id === shop.id && styles.markerPinSelected,
+              ]}>
+                <Text style={styles.markerText}>
+                  {shop.avg_rating != null ? shop.avg_rating.toFixed(1) : '—'}
+                </Text>
+              </View>
+            </Marker>
           ))}
         </MapView>
       )}
@@ -205,34 +214,46 @@ export default function ExploreScreen() {
         <TouchableOpacity
           style={styles.shopCard}
           onPress={() => router.push(`/shop/${selectedShop.id}`)}
-          activeOpacity={0.9}
+          activeOpacity={0.92}
         >
+          <TouchableOpacity style={styles.dismissBtn} onPress={() => setSelectedShop(null)}>
+            <Ionicons name="close" size={16} color={colors.textMuted} />
+          </TouchableOpacity>
           <View style={styles.shopCardInner}>
             <View style={styles.shopCardInfo}>
               <Text style={styles.shopCardName}>{selectedShop.name}</Text>
-              <Text style={styles.shopCardLocation}>{selectedShop.city}, {selectedShop.state}</Text>
-              <Text style={styles.shopCardAddress} numberOfLines={1}>{selectedShop.address}</Text>
+              <Text style={styles.shopCardLocation}>
+                {selectedShop.city}, {selectedShop.state}
+              </Text>
+              <Text style={styles.shopCardAddress} numberOfLines={1}>
+                {selectedShop.address}
+              </Text>
               <Text style={styles.shopCardReviews}>
-                {selectedShop.review_count} {selectedShop.review_count === 1 ? 'review' : 'reviews'}
+                {selectedShop.review_count}{' '}
+                {selectedShop.review_count === 1 ? 'review' : 'reviews'}
               </Text>
             </View>
             <View style={styles.shopCardRight}>
               <View style={styles.ratingBadge}>
                 {selectedShop.avg_rating != null ? (
                   <>
-                    <Text style={styles.ratingText}>{selectedShop.avg_rating.toFixed(1)}</Text>
+                    <Text style={styles.ratingText}>
+                      {selectedShop.avg_rating.toFixed(1)}
+                    </Text>
                     <Text style={styles.ratingDenom}>/10</Text>
                   </>
                 ) : (
                   <Text style={styles.noRatingText}>New</Text>
                 )}
               </View>
-              <Ionicons name="chevron-forward" size={18} color={colors.textMuted} style={{ marginTop: spacing.sm }} />
+              <Ionicons
+                name="chevron-forward"
+                size={18}
+                color={colors.textMuted}
+                style={{ marginTop: spacing.sm }}
+              />
             </View>
           </View>
-          <TouchableOpacity style={styles.dismissBtn} onPress={() => setSelectedShop(null)}>
-            <Ionicons name="close" size={16} color={colors.textMuted} />
-          </TouchableOpacity>
         </TouchableOpacity>
       )}
 
@@ -250,7 +271,11 @@ export default function ExploreScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   centered: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: spacing.md },
-  loadingText: { color: colors.textSecondary, fontSize: typography.fontSizes.base },
+  loadingText: {
+    fontFamily: fonts.body,
+    color: colors.textSecondary,
+    fontSize: typography.fontSizes.base,
+  },
   map: { flex: 1 },
 
   searchOverlay: {
@@ -263,39 +288,61 @@ const styles = StyleSheet.create({
   searchRow: {
     flexDirection: 'row',
     gap: spacing.sm,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 4,
+    alignItems: 'center',
   },
-  searchInput: {
+  searchPill: {
     flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: colors.surface,
     borderRadius: radius.full,
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    fontSize: typography.fontSizes.base,
-    color: colors.text,
+    paddingVertical: 10,
+    ...shadows.md,
   },
-  searchBtn: {
-    backgroundColor: colors.accent,
-    borderRadius: radius.full,
-    width: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
+  searchIcon: {
+    marginRight: spacing.sm,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: typography.fontSizes.base,
+    fontFamily: fonts.body,
+    color: colors.text,
+    padding: 0,
   },
   addShopBtn: {
     backgroundColor: colors.primary,
     borderRadius: radius.full,
-    width: 44,
+    width: 46,
+    height: 46,
     alignItems: 'center',
     justifyContent: 'center',
+    ...shadows.md,
+  },
+
+  markerPin: {
+    backgroundColor: colors.accent,
+    borderRadius: radius.full,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderWidth: 2,
+    borderColor: colors.surface,
+    ...shadows.sm,
+  },
+  markerPinSelected: {
+    backgroundColor: colors.primary,
+    borderColor: colors.accentLight,
+    transform: [{ scale: 1.15 }],
+  },
+  markerText: {
+    fontFamily: fonts.bodySemibold,
+    fontSize: typography.fontSizes.xs,
+    color: colors.surface,
   },
 
   mapLoadingBadge: {
     position: 'absolute',
-    top: 120,
+    top: 122,
     alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'center',
@@ -304,36 +351,42 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
+    ...shadows.sm,
   },
-  mapLoadingText: { color: colors.surface, fontSize: typography.fontSizes.xs, fontWeight: typography.fontWeights.medium },
+  mapLoadingText: {
+    fontFamily: fonts.body,
+    color: colors.surface,
+    fontSize: typography.fontSizes.xs,
+  },
 
   recenterBtn: {
     position: 'absolute',
-    bottom: 220,
+    bottom: 230,
     right: spacing.md,
     backgroundColor: colors.surface,
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+    width: 46,
+    height: 46,
+    borderRadius: 23,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
-    elevation: 4,
+    ...shadows.md,
   },
 
   countBadge: {
     position: 'absolute',
-    bottom: 220,
+    bottom: 230,
     left: spacing.md,
     backgroundColor: colors.primary,
     borderRadius: radius.full,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
+    ...shadows.sm,
   },
-  countText: { color: colors.surface, fontSize: typography.fontSizes.xs, fontWeight: typography.fontWeights.semibold },
+  countText: {
+    fontFamily: fonts.body,
+    color: colors.surface,
+    fontSize: typography.fontSizes.xs,
+  },
 
   shopCard: {
     position: 'absolute',
@@ -341,35 +394,71 @@ const styles = StyleSheet.create({
     left: spacing.md,
     right: spacing.md,
     backgroundColor: colors.surface,
-    borderRadius: radius.lg,
+    borderRadius: radius.xl,
     padding: spacing.md,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: -2 },
-    shadowOpacity: 0.12,
-    shadowRadius: 12,
-    elevation: 8,
-    borderWidth: 1,
-    borderColor: colors.border,
+    ...shadows.lg,
   },
-  shopCardInner: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  shopCardInner: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
   shopCardInfo: { flex: 1, marginRight: spacing.md },
-  shopCardName: { fontSize: typography.fontSizes.md, fontWeight: typography.fontWeights.bold, color: colors.primary },
-  shopCardLocation: { fontSize: typography.fontSizes.sm, color: colors.textSecondary, marginTop: 2 },
-  shopCardAddress: { fontSize: typography.fontSizes.xs, color: colors.textMuted, marginTop: 2 },
-  shopCardReviews: { fontSize: typography.fontSizes.xs, color: colors.accent, marginTop: spacing.xs, fontWeight: typography.fontWeights.medium },
+  shopCardName: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.lg,
+    color: colors.primary,
+  },
+  shopCardLocation: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.sm,
+    color: colors.textSecondary,
+    marginTop: 2,
+  },
+  shopCardAddress: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.xs,
+    color: colors.textMuted,
+    marginTop: 2,
+  },
+  shopCardReviews: {
+    fontFamily: fonts.bodySemibold,
+    fontSize: typography.fontSizes.xs,
+    color: colors.accent,
+    marginTop: spacing.xs,
+  },
   shopCardRight: { alignItems: 'center' },
   ratingBadge: {
     flexDirection: 'row',
     alignItems: 'baseline',
     backgroundColor: colors.accent,
-    borderRadius: radius.sm,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 3,
+    borderRadius: radius.full,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
   },
-  ratingText: { fontSize: typography.fontSizes.md, fontWeight: typography.fontWeights.bold, color: colors.surface },
-  ratingDenom: { fontSize: typography.fontSizes.xs, color: colors.surface, opacity: 0.8 },
-  noRatingText: { fontSize: typography.fontSizes.xs, fontWeight: typography.fontWeights.bold, color: colors.surface },
-  dismissBtn: { position: 'absolute', top: spacing.sm, right: spacing.sm, padding: 4 },
+  ratingText: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.md,
+    color: colors.surface,
+  },
+  ratingDenom: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.xs,
+    color: colors.surface,
+    opacity: 0.85,
+  },
+  noRatingText: {
+    fontFamily: fonts.bodySemibold,
+    fontSize: typography.fontSizes.xs,
+    color: colors.surface,
+  },
+  dismissBtn: {
+    position: 'absolute',
+    top: spacing.sm,
+    right: spacing.sm,
+    padding: 6,
+    zIndex: 1,
+  },
 
   emptyCard: {
     position: 'absolute',
@@ -377,15 +466,21 @@ const styles = StyleSheet.create({
     left: spacing.md,
     right: spacing.md,
     backgroundColor: colors.surface,
-    borderRadius: radius.lg,
+    borderRadius: radius.xl,
     padding: spacing.lg,
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 4,
+    ...shadows.md,
   },
-  emptyTitle: { fontSize: typography.fontSizes.md, fontWeight: typography.fontWeights.semibold, color: colors.primary },
-  emptyText: { fontSize: typography.fontSizes.sm, color: colors.textSecondary, marginTop: spacing.xs },
+  emptyTitle: {
+    fontFamily: fonts.bodySemibold,
+    fontSize: typography.fontSizes.md,
+    color: colors.primary,
+  },
+  emptyText: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.sm,
+    color: colors.textSecondary,
+    marginTop: spacing.xs,
+    textAlign: 'center',
+  },
 });
