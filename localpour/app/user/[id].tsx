@@ -6,6 +6,8 @@ import {
   TouchableOpacity,
   StyleSheet,
   ActivityIndicator,
+  RefreshControl,
+  Image,
 } from 'react-native';
 import { useLocalSearchParams, router } from 'expo-router';
 import { supabase } from '../../lib/supabase';
@@ -22,6 +24,7 @@ export default function UserProfileScreen() {
   const [isFollowing, setIsFollowing] = useState(false);
   const [followLoading, setFollowLoading] = useState(false);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
 
   const fetchAll = useCallback(async () => {
     const { data: { user } } = await supabase.auth.getUser();
@@ -53,6 +56,12 @@ export default function UserProfileScreen() {
 
   useEffect(() => {
     fetchAll().finally(() => setLoading(false));
+  }, [fetchAll]);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await fetchAll();
+    setRefreshing(false);
   }, [fetchAll]);
 
   const toggleFollow = async () => {
@@ -110,7 +119,11 @@ export default function UserProfileScreen() {
       <View style={styles.identitySection}>
         <View style={styles.avatarOuter}>
           <View style={styles.avatar}>
-            <Text style={styles.avatarInitial}>{initial}</Text>
+            {profile.avatar_url ? (
+              <Image source={{ uri: profile.avatar_url }} style={styles.avatarImg} />
+            ) : (
+              <Text style={styles.avatarInitial}>{initial}</Text>
+            )}
           </View>
         </View>
         <Text style={styles.displayName}>{displayName}</Text>
@@ -186,6 +199,7 @@ export default function UserProfileScreen() {
         renderItem={({ item }) => <ReviewCard review={item} />}
         ListHeaderComponent={ListHeader}
         contentContainerStyle={styles.list}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.accent} colors={[colors.accent]} />}
         ListEmptyComponent={
           <View style={styles.empty}>
             <View style={styles.emptyIcon}>
@@ -256,6 +270,11 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heading,
     fontSize: typography.fontSizes.xxl,
     color: colors.accent,
+  },
+  avatarImg: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
   },
   displayName: {
     fontFamily: fonts.heading,

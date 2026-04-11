@@ -11,7 +11,7 @@ import {
 import { router } from 'expo-router';
 import { supabase } from '../../lib/supabase';
 import { ReviewWithDetails } from '../../types/database';
-import { colors, fonts, typography, spacing, shadows } from '../../constants/theme';
+import { colors, fonts, typography, spacing, radius, shadows } from '../../constants/theme';
 import ReviewCard from '../../components/ReviewCard';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -96,6 +96,14 @@ export default function FeedScreen() {
             <Text style={styles.emptyText}>
               Follow other coffee lovers or leave your first review to get started.
             </Text>
+            <TouchableOpacity style={styles.emptyBtn} onPress={() => router.push('/search')}>
+              <Ionicons name="person-add-outline" size={18} color={colors.surface} />
+              <Text style={styles.emptyBtnText}>Find People to Follow</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={[styles.emptyBtn, styles.emptyBtnOutline]} onPress={() => router.push('/(tabs)/explore')}>
+              <Ionicons name="map-outline" size={18} color={colors.primary} />
+              <Text style={[styles.emptyBtnText, styles.emptyBtnOutlineText]}>Explore the Map</Text>
+            </TouchableOpacity>
           </View>
         }
       />
@@ -181,5 +189,30 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
     textAlign: 'center',
     lineHeight: 23,
+  },
+  emptyBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+    backgroundColor: colors.primary,
+    borderRadius: radius.lg,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.xl,
+    marginTop: spacing.sm,
+    ...shadows.sm,
+  },
+  emptyBtnOutline: {
+    backgroundColor: 'transparent',
+    borderWidth: 1.5,
+    borderColor: colors.border,
+  },
+  emptyBtnText: {
+    fontFamily: fonts.bodySemibold,
+    fontSize: typography.fontSizes.base,
+    color: colors.surface,
+  },
+  emptyBtnOutlineText: {
+    color: colors.primary,
   },
 });

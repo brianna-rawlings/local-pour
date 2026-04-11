@@ -211,11 +211,7 @@ export default function ExploreScreen() {
 
       {/* Selected shop card */}
       {selectedShop && (
-        <TouchableOpacity
-          style={styles.shopCard}
-          onPress={() => router.push(`/shop/${selectedShop.id}`)}
-          activeOpacity={0.92}
-        >
+        <View style={styles.shopCard}>
           <TouchableOpacity style={styles.dismissBtn} onPress={() => setSelectedShop(null)}>
             <Ionicons name="close" size={16} color={colors.textMuted} />
           </TouchableOpacity>
@@ -246,15 +242,28 @@ export default function ExploreScreen() {
                   <Text style={styles.noRatingText}>New</Text>
                 )}
               </View>
-              <Ionicons
-                name="chevron-forward"
-                size={18}
-                color={colors.textMuted}
-                style={{ marginTop: spacing.sm }}
-              />
             </View>
           </View>
-        </TouchableOpacity>
+          <View style={styles.shopCardActions}>
+            <TouchableOpacity
+              style={styles.shopCardReviewBtn}
+              onPress={(e) => {
+                e.stopPropagation?.();
+                router.push({ pathname: '/(tabs)/review', params: { shopId: selectedShop.id } });
+              }}
+            >
+              <Ionicons name="pencil-outline" size={15} color={colors.surface} />
+              <Text style={styles.shopCardReviewBtnText}>Review</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.shopCardViewBtn}
+              onPress={() => router.push(`/shop/${selectedShop.id}`)}
+            >
+              <Text style={styles.shopCardViewBtnText}>View Shop</Text>
+              <Ionicons name="chevron-forward" size={15} color={colors.accent} />
+            </TouchableOpacity>
+          </View>
+        </View>
       )}
 
       {/* Empty state */}
@@ -458,6 +467,46 @@ const styles = StyleSheet.create({
     right: spacing.sm,
     padding: 6,
     zIndex: 1,
+  },
+  shopCardActions: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    marginTop: spacing.sm,
+    paddingTop: spacing.sm,
+    borderTopWidth: 1,
+    borderTopColor: colors.borderLight,
+  },
+  shopCardReviewBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.xs,
+    backgroundColor: colors.primary,
+    borderRadius: radius.md,
+    paddingVertical: spacing.sm,
+  },
+  shopCardReviewBtnText: {
+    fontFamily: fonts.bodySemibold,
+    fontSize: typography.fontSizes.sm,
+    color: colors.surface,
+  },
+  shopCardViewBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.xs,
+    backgroundColor: colors.accentPale,
+    borderRadius: radius.md,
+    paddingVertical: spacing.sm,
+    borderWidth: 1,
+    borderColor: colors.accentLight,
+  },
+  shopCardViewBtnText: {
+    fontFamily: fonts.bodySemibold,
+    fontSize: typography.fontSizes.sm,
+    color: colors.accent,
   },
 
   emptyCard: {

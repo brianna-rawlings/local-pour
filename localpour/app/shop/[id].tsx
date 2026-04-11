@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   ActivityIndicator,
   TouchableOpacity,
   Alert,
+  RefreshControl,
 } from 'react-native';
 import { useLocalSearchParams, router } from 'expo-router';
 import { supabase } from '../../lib/supabase';
@@ -22,35 +23,41 @@ export default function ShopDetailScreen() {
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const load = useCallback(async () => {
+    const [shopRes, reviewsRes, userRes] = await Promise.all([
+      supabase.from('coffee_shops').select('*').eq('id', id).single(),
+      supabase.from('reviews').select(`
+        *,
+        profiles:user_id ( id, username, display_name, avatar_url ),
+        coffee_shops:shop_id ( id, name, city, state )
+      `).eq('shop_id', id).order('created_at', { ascending: false }),
+      supabase.auth.getUser(),
+    ]);
+
+    if (shopRes.data) setShop(shopRes.data);
+    if (reviewsRes.data) setReviews(reviewsRes.data as ReviewWithDetails[]);
+
+    if (userRes.data.user) {
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('is_admin')
+        .eq('id', userRes.data.user.id)
+        .single();
+      if (profile?.is_admin) setIsAdmin(true);
+    }
+  }, [id]);
 
   useEffect(() => {
-    async function load() {
-      const [shopRes, reviewsRes, userRes] = await Promise.all([
-        supabase.from('coffee_shops').select('*').eq('id', id).single(),
-        supabase.from('reviews').select(`
-          *,
-          profiles:user_id ( id, username, display_name, avatar_url ),
-          coffee_shops:shop_id ( id, name, city, state )
-        `).eq('shop_id', id).order('created_at', { ascending: false }),
-        supabase.auth.getUser(),
-      ]);
+    load().finally(() => setLoading(false));
+  }, [load]);
 
-      if (shopRes.data) setShop(shopRes.data);
-      if (reviewsRes.data) setReviews(reviewsRes.data as ReviewWithDetails[]);
-
-      if (userRes.data.user) {
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('is_admin')
-          .eq('id', userRes.data.user.id)
-          .single();
-        if (profile?.is_admin) setIsAdmin(true);
-      }
-
-      setLoading(false);
-    }
-    load();
-  }, [id]);
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await load();
+    setRefreshing(false);
+  }, [load]);
 
   const deleteShop = () => {
     Alert.alert(
@@ -137,7 +144,7 @@ export default function ShopDetailScreen() {
         </View>
 
         {/* Leave a review button */}
-        <TouchableOpacity style={styles.reviewBtn} onPress={() => router.push('/review')}>
+        <TouchableOpacity style={styles.reviewBtn} onPress={() => router.push({ pathname: '/(tabs)/review', params: { shopId: id } })}>
           <Ionicons name="pencil-outline" size={18} color={colors.surface} />
           <Text style={styles.reviewBtnText}>Leave a Review</Text>
         </TouchableOpacity>
@@ -160,6 +167,7 @@ export default function ShopDetailScreen() {
         renderItem={({ item }) => <ReviewCard review={item} hideShopName />}
         ListHeaderComponent={ListHeader}
         contentContainerStyle={styles.list}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.accent} colors={[colors.accent]} />}
         ListEmptyComponent={
           <View style={styles.empty}>
             <Text style={styles.emptyText}>No reviews yet. Be the first to leave one!</Text>

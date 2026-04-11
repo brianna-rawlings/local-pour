@@ -7,6 +7,7 @@ import {
   StyleSheet,
   ActivityIndicator,
   Alert,
+  Image,
 } from 'react-native';
 import { router } from 'expo-router';
 import { supabase } from '../../lib/supabase';
@@ -80,7 +81,11 @@ export default function ProfileScreen() {
       <View style={styles.identitySection}>
         <View style={styles.avatarOuter}>
           <View style={styles.avatar}>
-            <Text style={styles.avatarInitial}>{initial}</Text>
+            {profile?.avatar_url ? (
+              <Image source={{ uri: profile.avatar_url }} style={styles.avatarImg} />
+            ) : (
+              <Text style={styles.avatarInitial}>{initial}</Text>
+            )}
           </View>
         </View>
         <Text style={styles.displayName}>{displayName}</Text>
@@ -223,6 +228,11 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heading,
     fontSize: typography.fontSizes.xxl,
     color: colors.accent,
+  },
+  avatarImg: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
   },
   displayName: {
     fontFamily: fonts.heading,

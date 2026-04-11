@@ -66,7 +66,11 @@ export default function ReviewCard({ review, hideShopName }: Props) {
           activeOpacity={0.7}
         >
           <View style={styles.avatar}>
-            <Text style={styles.avatarText}>{initial}</Text>
+            {review.profiles?.avatar_url ? (
+              <Image source={{ uri: review.profiles.avatar_url }} style={styles.avatarImage} />
+            ) : (
+              <Text style={styles.avatarText}>{initial}</Text>
+            )}
           </View>
           <View style={styles.userInfo}>
             <Text style={styles.displayName}>{displayName}</Text>
@@ -152,6 +156,11 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heading,
     color: colors.accent,
     fontSize: typography.fontSizes.base,
+  },
+  avatarImage: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 999,
   },
   userInfo: {
     flex: 1,

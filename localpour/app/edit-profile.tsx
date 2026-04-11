@@ -10,7 +10,9 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  Image,
 } from 'react-native';
+import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { supabase } from '../lib/supabase';
 import { colors, fonts, typography, spacing, radius, shadows } from '../constants/theme';
@@ -23,6 +25,8 @@ export default function EditProfileScreen() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
+  const [avatarUri, setAvatarUri] = useState<string | null>(null);
+  const [currentAvatarUrl, setCurrentAvatarUrl] = useState<string | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -32,7 +36,7 @@ export default function EditProfileScreen() {
 
       const { data } = await supabase
         .from('profiles')
-        .select('display_name, username, bio')
+        .select('display_name, username, bio, avatar_url')
         .eq('id', user.id)
         .single();
 
@@ -40,14 +44,39 @@ export default function EditProfileScreen() {
         setDisplayName(data.display_name ?? '');
         setUsername(data.username ?? '');
         setBio(data.bio ?? '');
+        setCurrentAvatarUrl(data.avatar_url ?? null);
       }
       setLoading(false);
     })();
   }, []);
 
+  const pickAvatar = async () => {
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.8,
+    });
+    if (!result.canceled) setAvatarUri(result.assets[0].uri);
+  };
+
   const handleSave = async () => {
     if (!userId) return;
     setSaving(true);
+
+    let avatarUrl = currentAvatarUrl;
+    if (avatarUri && userId) {
+      const fileName = `${userId}/avatar.jpg`;
+      const response = await fetch(avatarUri);
+      const blob = await response.blob();
+      const { error: uploadError } = await supabase.storage
+        .from('avatars')
+        .upload(fileName, blob, { contentType: 'image/jpeg', upsert: true });
+      if (!uploadError) {
+        const { data: urlData } = supabase.storage.from('avatars').getPublicUrl(fileName);
+        avatarUrl = urlData.publicUrl;
+      }
+    }
 
     const { error } = await supabase
       .from('profiles')
@@ -55,6 +84,7 @@ export default function EditProfileScreen() {
         display_name: displayName.trim() || null,
         username: username.trim(),
         bio: bio.trim() || null,
+        avatar_url: avatarUrl,
       })
       .eq('id', userId);
 
@@ -95,6 +125,22 @@ export default function EditProfileScreen() {
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
       >
+        {/* Avatar picker */}
+        <TouchableOpacity style={styles.avatarPicker} onPress={pickAvatar}>
+          {(avatarUri || currentAvatarUrl) ? (
+            <Image source={{ uri: avatarUri ?? currentAvatarUrl! }} style={styles.avatarImage} />
+          ) : (
+            <View style={styles.avatarPlaceholder}>
+              <Text style={styles.avatarInitial}>
+                {(displayName || username || '?').charAt(0).toUpperCase()}
+              </Text>
+            </View>
+          )}
+          <View style={styles.avatarCameraIcon}>
+            <Ionicons name="camera" size={14} color={colors.surface} />
+          </View>
+        </TouchableOpacity>
+
         {/* Display Name */}
         <View style={styles.fieldGroup}>
           <Text style={styles.label}>Display Name</Text>
@@ -234,5 +280,45 @@ const styles = StyleSheet.create({
     fontSize: typography.fontSizes.md,
     color: colors.surface,
     letterSpacing: 0.2,
+  },
+  avatarPicker: {
+    alignSelf: 'center',
+    marginBottom: spacing.lg,
+    position: 'relative',
+  },
+  avatarImage: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    borderWidth: 2,
+    borderColor: colors.accentLight,
+  },
+  avatarPlaceholder: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    backgroundColor: colors.accentPale,
+    borderWidth: 2,
+    borderColor: colors.accentLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  avatarInitial: {
+    fontFamily: fonts.heading,
+    fontSize: typography.fontSizes.xxl,
+    color: colors.accent,
+  },
+  avatarCameraIcon: {
+    position: 'absolute',
+    bottom: 2,
+    right: 2,
+    backgroundColor: colors.accent,
+    borderRadius: 12,
+    width: 24,
+    height: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: colors.surface,
   },
 });

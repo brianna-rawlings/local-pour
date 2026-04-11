@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import {
   View,
   Text,
@@ -14,7 +14,7 @@ import {
   Animated,
 } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { supabase } from '../../lib/supabase';
 import { CoffeeShop } from '../../types/database';
 import { isChain } from '../../constants/chains';
@@ -22,6 +22,7 @@ import { colors, fonts, typography, spacing, radius, shadows } from '../../const
 import { Ionicons } from '@expo/vector-icons';
 
 export default function ReviewScreen() {
+  const { shopId } = useLocalSearchParams<{ shopId?: string }>();
   const [step, setStep] = useState<'search' | 'review'>('search');
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<CoffeeShop[]>([]);
@@ -31,6 +32,12 @@ export default function ReviewScreen() {
   const [photo, setPhoto] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!shopId) return;
+    supabase.from('coffee_shops').select('*').eq('id', shopId).single()
+      .then(({ data }) => { if (data) { setSelectedShop(data); setStep('review'); } });
+  }, [shopId]);
 
   const searchShops = useCallback(async () => {
     if (!searchQuery.trim()) return;
