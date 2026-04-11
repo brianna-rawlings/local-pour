@@ -19,10 +19,12 @@ export default function ProfileScreen() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [reviews, setReviews] = useState<ReviewWithDetails[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
 
   const fetchProfile = useCallback(async () => {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
+    setCurrentUserId(user.id);
 
     const [profileRes, reviewsRes] = await Promise.all([
       supabase.from('profiles').select('*').eq('id', user.id).single(),
@@ -64,9 +66,14 @@ export default function ProfileScreen() {
       {/* Page header */}
       <View style={styles.pageHeader}>
         <Text style={styles.pageTitle}>Profile</Text>
-        <TouchableOpacity onPress={signOut} style={styles.signOutBtn}>
-          <Ionicons name="log-out-outline" size={20} color={colors.textSecondary} />
-        </TouchableOpacity>
+        <View style={styles.headerActions}>
+          <TouchableOpacity onPress={() => router.push('/edit-profile')} style={styles.headerActionBtn}>
+            <Ionicons name="create-outline" size={20} color={colors.textSecondary} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={signOut} style={styles.headerActionBtn}>
+            <Ionicons name="log-out-outline" size={20} color={colors.textSecondary} />
+          </TouchableOpacity>
+        </View>
       </View>
 
       {/* Avatar & identity */}
@@ -88,15 +95,23 @@ export default function ProfileScreen() {
           <Text style={styles.statLabel}>Reviews</Text>
         </View>
         <View style={styles.statDivider} />
-        <View style={styles.stat}>
+        <TouchableOpacity
+          style={styles.stat}
+          onPress={() => currentUserId && router.push(`/connections/${currentUserId}?type=followers`)}
+          activeOpacity={0.7}
+        >
           <Text style={styles.statNumber}>{profile?.follower_count ?? 0}</Text>
           <Text style={styles.statLabel}>Followers</Text>
-        </View>
+        </TouchableOpacity>
         <View style={styles.statDivider} />
-        <View style={styles.stat}>
+        <TouchableOpacity
+          style={styles.stat}
+          onPress={() => currentUserId && router.push(`/connections/${currentUserId}?type=following`)}
+          activeOpacity={0.7}
+        >
           <Text style={styles.statNumber}>{profile?.following_count ?? 0}</Text>
           <Text style={styles.statLabel}>Following</Text>
-        </View>
+        </TouchableOpacity>
       </View>
 
       {/* Admin panel link */}
@@ -168,6 +183,14 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heading,
     fontSize: typography.fontSizes.xl,
     color: colors.primary,
+  },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+  },
+  headerActionBtn: {
+    padding: spacing.xs,
   },
   signOutBtn: {
     padding: spacing.xs,

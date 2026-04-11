@@ -6,11 +6,14 @@ import {
   StyleSheet,
   RefreshControl,
   ActivityIndicator,
+  TouchableOpacity,
 } from 'react-native';
+import { router } from 'expo-router';
 import { supabase } from '../../lib/supabase';
 import { ReviewWithDetails } from '../../types/database';
 import { colors, fonts, typography, spacing, shadows } from '../../constants/theme';
 import ReviewCard from '../../components/ReviewCard';
+import { Ionicons } from '@expo/vector-icons';
 
 export default function FeedScreen() {
   const [reviews, setReviews] = useState<ReviewWithDetails[]>([]);
@@ -59,8 +62,17 @@ export default function FeedScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.logo}>Daily Drip</Text>
-        <Text style={styles.logoSub}>Your coffee feed</Text>
+        <View>
+          <Text style={styles.logo}>Daily Drip</Text>
+          <Text style={styles.logoSub}>Your coffee feed</Text>
+        </View>
+        <TouchableOpacity
+          onPress={() => router.push('/search')}
+          style={styles.findPeopleBtn}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+        >
+          <Ionicons name="person-add-outline" size={22} color={colors.primary} />
+        </TouchableOpacity>
       </View>
       <FlatList
         data={reviews}
@@ -103,12 +115,18 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingHorizontal: spacing.md,
     paddingTop: 60,
     paddingBottom: spacing.md,
     backgroundColor: colors.background,
     ...shadows.sm,
     shadowOffset: { width: 0, height: 2 },
+  },
+  findPeopleBtn: {
+    padding: spacing.xs,
   },
   logo: {
     fontFamily: fonts.heading,

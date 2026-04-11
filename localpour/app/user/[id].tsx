@@ -149,15 +149,23 @@ export default function UserProfileScreen() {
           <Text style={styles.statLabel}>Reviews</Text>
         </View>
         <View style={styles.statDivider} />
-        <View style={styles.stat}>
+        <TouchableOpacity
+          style={styles.stat}
+          onPress={() => router.push(`/connections/${profile.id}?type=followers`)}
+          activeOpacity={0.7}
+        >
           <Text style={styles.statNumber}>{profile.follower_count}</Text>
           <Text style={styles.statLabel}>Followers</Text>
-        </View>
+        </TouchableOpacity>
         <View style={styles.statDivider} />
-        <View style={styles.stat}>
+        <TouchableOpacity
+          style={styles.stat}
+          onPress={() => router.push(`/connections/${profile.id}?type=following`)}
+          activeOpacity={0.7}
+        >
           <Text style={styles.statNumber}>{profile.following_count}</Text>
           <Text style={styles.statLabel}>Following</Text>
-        </View>
+        </TouchableOpacity>
       </View>
 
       {/* Reviews heading */}
