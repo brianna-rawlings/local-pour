@@ -60,7 +60,11 @@ export default function ReviewCard({ review, hideShopName }: Props) {
         )}
 
         {/* Author row */}
-        <View style={styles.authorRow}>
+        <TouchableOpacity
+          style={styles.authorRow}
+          onPress={() => review.profiles?.id && router.push(`/user/${review.profiles.id}`)}
+          activeOpacity={0.7}
+        >
           <View style={styles.avatar}>
             <Text style={styles.avatarText}>{initial}</Text>
           </View>
@@ -72,7 +76,7 @@ export default function ReviewCard({ review, hideShopName }: Props) {
             <Text style={styles.ratingText}>{review.rating}</Text>
             <Text style={styles.ratingDenom}>/10</Text>
           </View>
-        </View>
+        </TouchableOpacity>
 
         {/* Body */}
         {review.body ? <Text style={styles.body}>{review.body}</Text> : null}
