@@ -18,7 +18,6 @@ export default function AuthScreen() {
   const [mode, setMode] = useState<'login' | 'signup'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [username, setUsername] = useState('');
   const [loading, setLoading] = useState(false);
 
   async function handleAuth() {
@@ -32,18 +31,12 @@ export default function AuthScreen() {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
       } else {
-        if (!username.trim()) {
-          Alert.alert('Missing username', 'Please choose a username.');
-          setLoading(false);
-          return;
-        }
         const { data, error } = await supabase.auth.signUp({ email, password });
         if (error) throw error;
         if (data.user) {
           await supabase.from('profiles').insert({
             id: data.user.id,
-            username: username.trim().toLowerCase(),
-            display_name: username.trim(),
+            username: data.user.id.slice(0, 8),
           });
         }
       }
@@ -70,20 +63,6 @@ export default function AuthScreen() {
         </View>
 
         <View style={styles.form}>
-          {mode === 'signup' && (
-            <View style={styles.inputWrapper}>
-              <Text style={styles.inputLabel}>Username</Text>
-              <TextInput
-                style={styles.input}
-                placeholder="your_username"
-                placeholderTextColor={colors.textMuted}
-                value={username}
-                onChangeText={setUsername}
-                autoCapitalize="none"
-                autoCorrect={false}
-              />
-            </View>
-          )}
           <View style={styles.inputWrapper}>
             <Text style={styles.inputLabel}>Email</Text>
             <TextInput

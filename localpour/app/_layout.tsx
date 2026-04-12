@@ -20,6 +20,7 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
+  const [profileReady, setProfileReady] = useState<boolean | undefined>(undefined);
   const router = useRouter();
   const segments = useSegments();
 
@@ -31,35 +32,58 @@ export default function RootLayout() {
     Inter_600SemiBold,
   });
 
+  async function checkProfile(userId: string) {
+    const { data } = await supabase
+      .from('profiles')
+      .select('display_name')
+      .eq('id', userId)
+      .single();
+    setProfileReady(!!data?.display_name);
+  }
+
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
+      if (session?.user) checkProfile(session.user.id);
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
+      if (session?.user) {
+        checkProfile(session.user.id);
+      } else {
+        setProfileReady(undefined);
+      }
     });
 
     return () => subscription.unsubscribe();
   }, []);
 
   useEffect(() => {
-    if (fontsLoaded && session !== undefined) {
+    if (fontsLoaded && session !== undefined && (session === null || profileReady !== undefined)) {
       SplashScreen.hideAsync();
     }
-  }, [fontsLoaded, session]);
+  }, [fontsLoaded, session, profileReady]);
 
   useEffect(() => {
     if (session === undefined) return; // still loading
 
     const inAuthGroup = segments[0] === '(auth)';
 
-    if (session && inAuthGroup) {
-      router.replace('/(tabs)');
-    } else if (!session && !inAuthGroup) {
+    if (!session && !inAuthGroup) {
       router.replace('/(auth)');
+    } else if (session && inAuthGroup) {
+      // Just signed in — check profile
+      if (profileReady === false) {
+        router.replace('/onboarding');
+      } else if (profileReady === true) {
+        router.replace('/(tabs)');
+      }
+      // If profileReady is undefined, still loading — wait
+    } else if (session && !inAuthGroup && segments[0] !== 'onboarding' && profileReady === false) {
+      router.replace('/onboarding');
     }
-  }, [session, segments]);
+  }, [session, segments, profileReady]);
 
   if (!fontsLoaded || session === undefined) return null;
 
@@ -69,6 +93,7 @@ export default function RootLayout() {
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(auth)" />
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="onboarding" options={{ headerShown: false }} />
         <Stack.Screen name="shop/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="add-shop" options={{ headerShown: false }} />
         <Stack.Screen name="admin" options={{ headerShown: false }} />
