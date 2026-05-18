@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, Image, TouchableOpacity, StyleSheet, Share } from 'react-native';
 import { router } from 'expo-router';
 import { supabase } from '../lib/supabase';
 import { ReviewWithDetails } from '../types/database';
@@ -87,15 +87,35 @@ export default function ReviewCard({ review, hideShopName }: Props) {
 
         {/* Footer */}
         <View style={styles.footer}>
-          <View style={styles.footerLeft} />
-          <TouchableOpacity style={styles.likeBtn} onPress={toggleLike}>
-            <Ionicons
-              name={liked ? 'heart' : 'heart-outline'}
-              size={20}
-              color={liked ? '#E05858' : colors.textMuted}
-            />
-            {likeCount > 0 && <Text style={styles.likeCount}>{likeCount}</Text>}
+          <TouchableOpacity
+            style={styles.commentsLink}
+            onPress={() => router.push(`/review-detail/${review.id}`)}
+          >
+            <Ionicons name="chatbubble-outline" size={16} color={colors.textMuted} />
+            <Text style={styles.commentsLinkText}>
+              {(review.comment_count ?? 0) > 0
+                ? `${review.comment_count} comment${review.comment_count === 1 ? '' : 's'}`
+                : 'Add a comment'}
+            </Text>
           </TouchableOpacity>
+          <View style={styles.footerRight}>
+            <TouchableOpacity
+              style={styles.likeBtn}
+              onPress={() => Share.share({
+                message: `Check out this review of ${review.coffee_shops?.name} on Daily Drip!\n\n${review.body ? `"${review.body}"\n\n` : ''}${displayName} gave it ${review.rating}/10 ☕`,
+              })}
+            >
+              <Ionicons name="share-outline" size={20} color={colors.textMuted} />
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.likeBtn} onPress={toggleLike}>
+              <Ionicons
+                name={liked ? 'heart' : 'heart-outline'}
+                size={20}
+                color={liked ? '#E05858' : colors.textMuted}
+              />
+              {likeCount > 0 && <Text style={styles.likeCount}>{likeCount}</Text>}
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
     </View>
@@ -208,8 +228,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: spacing.xs,
   },
-  footerLeft: {
+  commentsLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
     flex: 1,
+  },
+  commentsLinkText: {
+    fontFamily: fonts.body,
+    fontSize: typography.fontSizes.sm,
+    color: colors.textMuted,
+  },
+  footerRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
   },
   likeBtn: {
     flexDirection: 'row',

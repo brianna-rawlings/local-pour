@@ -95,6 +95,7 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="onboarding" options={{ headerShown: false }} />
         <Stack.Screen name="shop/[id]" options={{ headerShown: false }} />
+        <Stack.Screen name="review-detail/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="add-shop" options={{ headerShown: false }} />
         <Stack.Screen name="admin" options={{ headerShown: false }} />
       </Stack>

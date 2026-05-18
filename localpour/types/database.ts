@@ -52,6 +52,7 @@ export interface Database {
           body: string | null;
           photo_url: string | null;
           like_count: number;
+          comment_count?: number;
           created_at: string;
         };
         Insert: Omit<Database['public']['Tables']['reviews']['Row'], 'like_count' | 'created_at'>;
@@ -75,6 +76,17 @@ export interface Database {
         Insert: Omit<Database['public']['Tables']['review_likes']['Row'], 'created_at'>;
         Update: never;
       };
+      review_comments: {
+        Row: {
+          id: string;
+          review_id: string;
+          user_id: string;
+          body: string;
+          created_at: string;
+        };
+        Insert: Omit<Database['public']['Tables']['review_comments']['Row'], 'id' | 'created_at'>;
+        Update: Partial<Database['public']['Tables']['review_comments']['Insert']>;
+      };
     };
     Views: {};
     Functions: {};
@@ -90,4 +102,9 @@ export type ReviewWithDetails = Review & {
   profiles: Pick<Profile, 'id' | 'username' | 'display_name' | 'avatar_url'>;
   coffee_shops: Pick<CoffeeShop, 'id' | 'name' | 'city' | 'state'>;
   liked_by_me?: boolean;
+};
+
+export type ReviewComment = Database['public']['Tables']['review_comments']['Row'];
+export type ReviewCommentWithProfile = ReviewComment & {
+  profiles: Pick<Profile, 'id' | 'username' | 'display_name' | 'avatar_url'>;
 };
